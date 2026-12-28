@@ -1,4 +1,4 @@
-name: AKKIJI 99 APK Builder
+name: AKKIJI99 APK Builder
 
 on:
   workflow_dispatch:
@@ -24,56 +24,264 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract and Patch Project
+      - name: Generate AKKIJI99 Android Project & Icons
         run: |
-          unzip -qo AKKIJI99_Android_Starter.zip -d project
-
           python3 - <<'PY'
-          import os
-          import sys
+          import math, os, shutil, struct, zlib
           from pathlib import Path
 
-          matches = list(Path("project").rglob("app/build.gradle.kts"))
-          if not matches:
-              sys.exit("Error: app/build.gradle.kts not found inside AKKIJI99_Android_Starter.zip")
+          root = Path("project")
+          if root.exists():
+              shutil.rmtree(root)
 
-          p = matches[0]
-          project_root = p.parent.parent
+          def wf(rel, text):
+              p = root / rel
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_text(text, encoding="utf-8")
 
-          with open(os.environ["GITHUB_ENV"], "a") as env_file:
-              env_file.write(f"PROJECT_ROOT={project_root}\n")
+          wf("settings.gradle.kts", """pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "AKKIJI99"
+          include(":app")
+          """)
 
-          s = p.read_text()
-          s = "\n".join(
-              line for line in s.splitlines()
-              if "com.google.gms.google-services" not in line
-          )
+          wf("gradle.properties", """org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          """)
 
-          s += """
+          wf("build.gradle.kts", """plugins {
+              id("com.android.application") version "8.7.2" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+          }
+          """)
 
+          wf("app/build.gradle.kts", """plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
           android {
+              namespace = "com.akkiji99.app"
+              compileSdk = 34
+              defaultConfig {
+                  applicationId = "com.akkiji99.app"
+                  minSdk = 24
+                  targetSdk = 34
+                  versionCode = 1
+                  versionName = "1.0.0"
+              }
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
                   targetCompatibility = JavaVersion.VERSION_17
               }
           }
-
           tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
               compilerOptions {
                   jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
               }
           }
-          """
+          """)
 
-          p.write_text(s + "\n")
+          wf("app/src/main/AndroidManifest.xml", """<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.VIBRATE" />
+              <application
+                  android:allowBackup="true"
+                  android:hardwareAccelerated="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:label="@string/app_name"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AKKIJI99">
+                  <activity
+                      android:name=".MainActivity"
+                      android:configChanges="orientation|screenSize|keyboardHidden"
+                      android:exported="true"
+                      android:screenOrientation="portrait">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """)
+
+          wf("app/src/main/res/values/strings.xml", """<?xml version="1.0" encoding="utf-8"?>
+          <resources><string name="app_name">AKKIJI99</string></resources>
+          """)
+
+          wf("app/src/main/res/values/themes.xml", """<?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.AKKIJI99" parent="android:Theme.Material.NoActionBar">
+                  <item name="android:windowBackground">#07080F</item>
+                  <item name="android:statusBarColor">#07080F</item>
+                  <item name="android:navigationBarColor">#07080F</item>
+              </style>
+          </resources>
+          """)
+
+          wf("app/src/main/java/com/akkiji99/app/MainActivity.kt", """package com.akkiji99.app
+
+          import android.annotation.SuppressLint
+          import android.app.Activity
+          import android.content.Context
+          import android.graphics.Color
+          import android.os.Build
+          import android.os.Bundle
+          import android.os.VibrationEffect
+          import android.os.Vibrator
+          import android.os.VibratorManager
+          import android.view.View
+          import android.webkit.JavascriptInterface
+          import android.webkit.WebChromeClient
+          import android.webkit.WebSettings
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+
+          class MainActivity : Activity() {
+              private lateinit var webView: WebView
+
+              @SuppressLint("SetJavaScriptEnabled")
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  window.statusBarColor = Color.parseColor("#07080F")
+                  window.navigationBarColor = Color.parseColor("#07080F")
+                  webView = WebView(this).apply {
+                      setBackgroundColor(Color.parseColor("#07080F"))
+                      setLayerType(View.LAYER_TYPE_HARDWARE, null)
+                      overScrollMode = View.OVER_SCROLL_NEVER
+                      settings.apply {
+                          javaScriptEnabled = true
+                          domStorageEnabled = true
+                          allowFileAccess = true
+                          mediaPlaybackRequiresUserGesture = false
+                          useWideViewPort = true
+                          loadWithOverviewMode = true
+                          cacheMode = WebSettings.LOAD_DEFAULT
+                      }
+                      addJavascriptInterface(Bridge(this@MainActivity), "AKKIJI_ANDROID")
+                      webViewClient = WebViewClient()
+                      webChromeClient = WebChromeClient()
+                  }
+                  setContentView(webView)
+                  webView.loadUrl("file:///android_asset/index.html")
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onBackPressed() {
+                  webView.evaluateJavascript("window.AKKIJI_HANDLE_BACK ? window.AKKIJI_HANDLE_BACK() : false") { r ->
+                      if (r != "true") runOnUiThread { super.onBackPressed() }
+                  }
+              }
+
+              private class Bridge(private val ctx: Context) {
+                  @JavascriptInterface
+                  fun vibrate(ms: Long) {
+                      try {
+                          val d = ms.coerceIn(10L, 300L)
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                              val vm = ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                              vm.defaultVibrator.vibrate(VibrationEffect.createOneShot(d, VibrationEffect.DEFAULT_AMPLITUDE))
+                          } else {
+                              @Suppress("DEPRECATION")
+                              val v = ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                  v.vibrate(VibrationEffect.createOneShot(d, VibrationEffect.DEFAULT_AMPLITUDE))
+                              } else {
+                                  @Suppress("DEPRECATION")
+                                  v.vibrate(d)
+                              }
+                          }
+                      } catch (_: Exception) {}
+                  }
+              }
+          }
+          """)
+
+          # Copy index.html into Android assets
+          assets = root / "app/src/main/assets"
+          assets.mkdir(parents=True, exist_ok=True)
+          shutil.copy2("index.html", assets / "index.html")
+
+          # Generate crisp Big Golden "A" PNG icons (pure Python, zero pip dependencies)
+          def write_png(path, w, h, rgba):
+              def ch(tag, data):
+                  return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+              raw = bytearray()
+              for y in range(h):
+                  raw.append(0)
+                  raw.extend(rgba[y*w*4:(y+1)*w*4])
+              png = b"\x89PNG\r\n\x1a\n" + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + ch(b"IDAT", zlib.compress(bytes(raw), 6)) + ch(b"IEND", b"")
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(png)
+
+          def in_poly(x, y, poly):
+              ins = False
+              j = len(poly) - 1
+              for i, (xi, yi) in enumerate(poly):
+                  xj, yj = poly[j]
+                  if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi):
+                      ins = not ins
+                  j = i
+              return ins
+
+          def make_icon(path, size, rnd=False):
+              outer = [(0.50,0.17),(0.82,0.82),(0.67,0.82),(0.60,0.66),(0.40,0.66),(0.33,0.82),(0.18,0.82)]
+              hole = [(0.50,0.34),(0.565,0.54),(0.435,0.54)]
+              crown = [(0.41,0.145),(0.44,0.095),(0.475,0.125),(0.50,0.075),(0.525,0.125),(0.56,0.095),(0.59,0.145)]
+              dia = [(0.50,0.565),(0.535,0.60),(0.50,0.635),(0.465,0.60)]
+              buf = bytearray(size * size * 4)
+              idx = 0
+              for py in range(size):
+                  uy = (py + 0.5) / size
+                  if uy < 0.45:
+                      t = uy / 0.45
+                      gr, gg, gb = int(255*(1-t)+250*t), int(244*(1-t)+196*t), int(176*(1-t)+52*t)
+                  else:
+                      t = (uy - 0.45) / 0.55
+                      gr, gg, gb = int(250*(1-t)+196*t), int(196*(1-t)+122*t), int(52*(1-t)+14*t)
+                  for px in range(size):
+                      ux = (px + 0.5) / size
+                      dx, dy = ux - 0.5, uy - 0.5
+                      dist = math.hypot(dx, dy)
+                      if rnd:
+                          if dist > 0.5: idx += 4; continue
+                          bdr = 0.435 <= dist <= 0.478
+                      else:
+                          sd = math.hypot(max(0.0, abs(dx)-0.28), max(0.0, abs(dy)-0.28)) - 0.22
+                          if sd > 0: idx += 4; continue
+                          bdr = -0.075 <= sd <= -0.032
+                      dbg = min(1.0, dist / 0.71)
+                      r, g, b = int(46*(1-dbg)+9*dbg), int(17*(1-dbg)+10*dbg), int(62*(1-dbg)+20*dbg)
+                      aura = max(0.0, 1.0 - dist / 0.42)
+                      r, g, b = min(255, int(r+65*aura*aura)), min(255, int(g+46*aura*aura)), min(255, int(b+12*aura*aura))
+                      if bdr: r, g, b = 245, 197, 66
+                      if in_poly(ux-0.02, uy-0.025, outer) and not in_poly(ux-0.02, uy-0.025, hole):
+                          r, g, b = r//3, g//3, b//3
+                      if (in_poly(ux, uy, outer) and not in_poly(ux, uy, hole)) or in_poly(ux, uy, crown):
+                          r, g, b = gr, gg, gb
+                      if in_poly(ux, uy, dia): r, g, b = 255, 252, 235
+                      buf[idx]=r; buf[idx+1]=g; buf[idx+2]=b; buf[idx+3]=255
+                      idx += 4
+              write_png(path, size, size, buf)
+
+          for folder, sz in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]:
+              make_icon(root / f"app/src/main/res/{folder}/ic_launcher.png", sz, False)
+              make_icon(root / f"app/src/main/res/{folder}/ic_launcher_round.png", sz, True)
           PY
 
       - name: Build APK
-        run: gradle -p "$PROJECT_ROOT" :app:assembleDebug --stacktrace
+        run: gradle -p project :app:assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AKKIJI99-APK
-          path: ${{ env.PROJECT_ROOT }}/app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
