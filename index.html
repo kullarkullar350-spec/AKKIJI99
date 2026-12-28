@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AKKIJI99 • Royal Virtual Arcade</title>
+<style>
+  :root {
+    --bg:#07080F; --card:#161A31; --card2:#1D2240; --gold:#F5C542; --gold2:#FF9F1C;
+    --gold-l:#FFF0B3; --emerald:#10B981; --crimson:#E11D48; --text:#F8FAFC; --muted:#94A3B8;
+    --border:rgba(245,197,66,0.28);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+  body { background:radial-gradient(circle at 15% 0%,rgba(139,92,246,.16),transparent 40%),radial-gradient(circle at 85% 5%,rgba(245,197,66,.14),transparent 35%),linear-gradient(180deg,#07080F,#0D1021); padding-bottom:74px; }
+
+  #splash { position:fixed; inset:0; z-index:999; background:radial-gradient(circle,#221036,#07080F 72%); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity .4s,visibility .4s; }
+  #splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  .s-logo { width:108px; height:108px; border-radius:24px; background:linear-gradient(145deg,#27113A,#0C0D1A); border:3px solid var(--gold); box-shadow:0 0 36px rgba(245,197,66,.45); display:flex; align-items:center; justify-content:center; position:relative; }
+  .s-logo span { font-size:64px; font-weight:900; background:linear-gradient(180deg,#FFF6C8,#F5C542 52%,#C97D10); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .s-crown { position:absolute; top:-16px; font-size:24px; }
+  .s-title { margin-top:16px; font-size:26px; font-weight:900; letter-spacing:3px; color:var(--gold-l); }
+
+  header { position:sticky; top:0; z-index:90; display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:rgba(9,11,22,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .brand { display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .b-ic { width:36px; height:36px; border-radius:10px; background:linear-gradient(145deg,#2A123E,#0E1020); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:21px; color:var(--gold); }
+  .b-name { font-weight:900; font-size:15px; color:var(--gold-l); letter-spacing:1px; }
+  .b-sub { font-size:9px; color:var(--emerald); font-weight:800; }
+  .h-right { display:flex; align-items:center; gap:7px; }
+  .wallet { display:flex; align-items:center; gap:6px; background:#191F3C; border:1px solid rgba(245,197,66,.45); border-radius:99px; padding:4px 5px 4px 10px; cursor:pointer; }
+  .wallet b { font-size:13px; color:var(--gold-l); }
+  .w-plus { width:23px; height:23px; border-radius:50%; background:var(--emerald); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .ic-btn { width:34px; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:var(--card); color:#fff; font-size:16px; cursor:pointer; }
+
+  .wrap { max-width:520px; margin:0 auto; padding:12px; }
+  .hero { border-radius:18px; padding:14px; background:linear-gradient(135deg,#271342,#151936 55%,#2B1A0D); border:1px solid rgba(245,197,66,.35); }
+  .badge { display:inline-block; background:rgba(16,185,129,.18); color:#6EE7B7; border:1px solid rgba(16,185,129,.4); font-size:10px; font-weight:800; padding:3px 9px; border-radius:99px; }
+  .jp { font-size:24px; font-weight:900; color:var(--gold); margin:4px 0 10px; }
+  .row { display:flex; gap:8px; }
+  .btn { border:none; border-radius:11px; padding:10px 13px; font-weight:800; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+  .btn:active { transform:scale(.96); }
+  .btn-gold { background:linear-gradient(180deg,#FFE07A,#F5C542 55%,#D98A0C); color:#1A1002; }
+  .btn-dark { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.15); }
+  .btn-green { background:linear-gradient(180deg,#34D399,#059669); color:#022C22; }
+  .btn-sm { padding:7px 10px; font-size:12px; border-radius:9px; }
+
+  .cats { display:flex; gap:7px; overflow-x:auto; padding:11px 0 7px; scrollbar-width:none; }
+  .cats::-webkit-scrollbar { display:none; }
+  .cat { flex-shrink:0; padding:7px 12px; border-radius:99px; background:var(--card); border:1px solid rgba(255,255,255,.1); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; }
+  .cat.active { background:rgba(245,197,66,.2); border-color:var(--gold); color:var(--gold-l); }
+
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:4px; }
+  .gcard { border-radius:16px; overflow:hidden; background:var(--card); border:1px solid rgba(255,255,255,.09); cursor:pointer; }
+  .gcard:active { transform:scale(.97); }
+  .gart { height:104px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .gemo { font-size:44px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.5)); }
+  .gtag { position:absolute; top:7px; left:7px; font-size:9px; font-weight:900; padding:3px 6px; border-radius:6px; background:rgba(0,0,0,.55); color:var(--gold-l); border:1px solid rgba(245,197,66,.4); }
+  .ginfo { padding:9px; }
+  .gtitle { font-weight:800; font-size:14px; }
+  .gdesc { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  #stage { display:none; }
+  #stage.active { display:block; }
+  #lobby.hidden { display:none; }
+  .panel { background:linear-gradient(180deg,#171C36,#0F1326); border:1px solid var(--border); border-radius:16px; padding:12px; }
+  .status { text-align:center; margin:9px 0; min-height:22px; font-weight:800; font-size:13px; color:var(--gold-l); }
+  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:9px; }
+  .chip { padding:6px 10px; border-radius:8px; background:var(--card2); border:1px solid rgba(255,255,255,.12); color:#fff; font-size:12px; font-weight:800; cursor:pointer; }
+  .chip.active { background:var(--gold); color:#1A1002; }
+
+  .sframe { display:grid; grid-template-columns:repeat(3,1fr) .88fr; gap:6px; background:#090C18; border:2px solid var(--gold); border-radius:13px; padding:8px; }
+  .rcol { display:flex; flex-direction:column; gap:6px; }
+  .rcol.mcol { border-left:2px dashed rgba(245,197,66,.45); padding-left:6px; }
+  .cell { height:60px; border-radius:9px; background:#1B2140; border:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:29px; }
+  .cell.mc { font-size:15px; font-weight:900; color:var(--gold); background:#2C180C; }
+  .cell.mc.mid { border:2px solid var(--gold); color:#FFF6C4; background:#5A3108; }
+  .cell.win { border-color:var(--gold); box-shadow:0 0 14px rgba(245,197,66,.85); }
+
+  .acegrid { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; background:#090C18; border:2px solid var(--gold); border-radius:13px; padding:7px; }
+  .acard { height:52px; border-radius:7px; background:#F1F5F9; color:#0F172A; font-weight:900; font-size:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .acard.red { color:#DC2626; }
+  .acard.gold { background:linear-gradient(180deg,#FFF3B0,#F5C542); color:#1F1202; }
+  .acard.wild { background:linear-gradient(135deg,#9333EA,#EC4899,#F59E0B); color:#fff; font-size:12px; }
+  .acard.win { box-shadow:0 0 12px var(--gold); outline:2px solid var(--gold); }
+
+  .cbox { width:100%; border-radius:13px; overflow:hidden; border:2px solid var(--gold); background:#050C1B; position:relative; }
+  canvas { display:block; width:100%; height:auto; touch-action:none; }
+
+  .mgrid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0; }
+  .mtile { aspect-ratio:1; border-radius:9px; background:#202749; border:1px solid rgba(255,255,255,.12); font-size:22px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .mtile.safe { background:#059669; border-color:#6EE7B7; }
+  .mtile.bomb { background:#E11D48; border-color:#FDA4AF; }
+
+  .dtarena { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; text-align:center; background:#0D1126; border-radius:13px; padding:12px 8px; border:1px solid var(--border); }
+  .dtcard { width:74px; height:98px; margin:6px auto 0; border-radius:10px; background:#1E2547; border:2px solid var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:26px; font-weight:900; }
+  .dtcard.rev { background:#fff; color:#0F172A; }
+  .dtcard.rev.red { color:#DC2626; }
+  .dtbtns { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px; }
+  .dtopt { padding:10px 4px; border-radius:11px; text-align:center; font-weight:900; font-size:12px; cursor:pointer; border:2px solid transparent; }
+  .dtopt.sel { border-color:var(--gold); }
+
+  .bnav { position:fixed; bottom:0; left:0; right:0; z-index:110; height:62px; background:rgba(10,12,24,.96); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); }
+  .nitem { display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; }
+  .nitem.active { color:var(--gold); }
+  .fab { position:fixed; right:12px; bottom:72px; z-index:120; width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#FFE07A,#F5C542,#D97706); border:2px solid #FFF7D6; box-shadow:0 5px 20px rgba(245,197,66,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; color:#1F1202; }
+  .fab small { font-size:8px; font-weight:900; }
+
+  .mbg { position:fixed; inset:0; z-index:300; background:rgba(3,5,12,.8); display:none; align-items:flex-end; justify-content:center; }
+  .mbg.open { display:flex; }
+  .msheet { width:100%; max-width:520px; max-height:84vh; background:#14182E; border-top-left-radius:20px; border-top-right-radius:20px; border-top:2px solid var(--gold); padding:15px; overflow-y:auto; }
+  .packs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+  .pack { background:#1F264A; border:1px solid rgba(245,197,66,.4); border-radius:11px; padding:11px 4px; color:var(--gold-l); font-weight:900; font-size:14px; cursor:pointer; }
+  .pack small { display:block; font-size:9px; color:#6EE7B7; margin-top:2px; }
+  .chatbox { max-height:260px; overflow-y:auto; background:rgba(0,0,0,.3); border-radius:12px; padding:9px; display:flex; flex-direction:column; gap:7px; margin-bottom:9px; }
+  .msg { padding:8px 10px; border-radius:11px; font-size:12.5px; line-height:1.4; max-width:92%; }
+  .msg.bot { background:rgba(245,197,66,.14); border:1px solid rgba(245,197,66,.28); align-self:flex-start; }
+  .msg.usr { background:rgba(16,185,129,.22); align-self:flex-end; }
+  .gchips { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px; }
+  .gchip { background:var(--card2); border:1px solid rgba(245,197,66,.3); color:var(--gold-l); font-size:11px; font-weight:700; padding:5px 9px; border-radius:99px; cursor:pointer; }
+  #toast { position:fixed; top:62px; left:50%; transform:translateX(-50%); z-index:500; opacity:0; pointer-events:none; background:#211C10; border:1px solid var(--gold); color:var(--gold-l); padding:8px 15px; border-radius:99px; font-size:12px; font-weight:800; transition:opacity .25s; white-space:nowrap; }
+  #toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="s-logo"><div class="s-crown">👑</div><span>A</span></div>
+  <div class="s-title">AKKIJI99</div>
+  <div style="font-size:11px;color:#94A3B8;margin-top:5px;">FREE VIRTUAL COINS ARCADE</div>
+</div>
+
+<header>
+  <div class="brand" onclick="goLobby()">
+    <div class="b-ic">A</div>
+    <div><div class="b-name">AKKIJI99</div><div class="b-sub">FREE VIRTUAL COINS</div></div>
+  </div>
+  <div class="h-right">
+    <div class="wallet" onclick="openCoins()"><span>🪙</span><b id="wVal">10,000</b><span class="w-plus">+</span></div>
+    <button class="ic-btn" id="sndBtn" onclick="toggleSound()">🔊</button>
+  </div>
+</header>
+
+<div class="wrap" id="lobby">
+  <div class="hero">
+    <div class="badge">🎮 100% OFFLINE • FREE VIRTUAL COINS</div>
+    <div style="font-size:17px;font-weight:900;margin-top:7px;">AKKIJI99 Royal Jackpot Pool</div>
+    <div class="jp" id="jpVal">🪙 9,842,500</div>
+    <div class="row">
+      <button class="btn btn-gold" style="flex:1" onclick="openGame('wheel')">🎡 Daily Spin</button>
+      <button class="btn btn-dark" style="flex:1" onclick="openCoins()">🪙 Free Coins</button>
+    </div>
+  </div>
+  <div class="cats">
+    <button class="cat active" onclick="filterGames('all',this)">🔥 All (8)</button>
+    <button class="cat" onclick="filterGames('jili',this)">⚡ JILI Style</button>
+    <button class="cat" onclick="filterGames('fishing',this)">🐟 Fishing</button>
+    <button class="cat" onclick="filterGames('crash',this)">🚀 Crash &amp; Mines</button>
+    <button class="cat" onclick="filterGames('table',this)">🎴 Table &amp; Wheel</button>
+  </div>
+  <div class="grid" id="gGrid"></div>
+</div>
+
+<div class="wrap" id="stage">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+    <button class="btn btn-dark btn-sm" onclick="goLobby()">⬅ Lobby</button>
+    <div id="stTitle" style="font-weight:900;color:var(--gold-l);">Game</div>
+    <button class="btn btn-dark btn-sm" onclick="openGuideCur()">🤖 Rules</button>
+  </div>
+  <div class="panel" id="gBox"></div>
+</div>
+
+<div class="fab" onclick="openGuide()"><span style="font-size:21px;line-height:1;">🤖</span><small>GUIDE</small></div>
+
+<nav class="bnav">
+  <div class="nitem active" id="n-lobby" onclick="goLobby()"><span style="font-size:19px;">🏰</span>Lobby</div>
+  <div class="nitem" id="n-fish" onclick="openGame('fishing')"><span style="font-size:19px;">🐟</span>Fishing</div>
+  <div class="nitem" id="n-coins" onclick="openCoins()"><span style="font-size:19px;">🪙</span>Free Coins</div>
+  <div class="nitem" id="n-guide" onclick="openGuide()"><span style="font-size:19px;">🤖</span>Aira Guide</div>
+</nav>
+
+<div class="mbg" id="coinMod" onclick="if(event.target===this)closeMods()">
+  <div class="msheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:16px;color:var(--gold-l);">🪙 Free Virtual Coins Vault</b>
+      <button class="ic-btn" onclick="closeMods()">✕</button>
+    </div>
+    <p style="font-size:12px;color:#A7F3D0;background:rgba(16,185,129,.12);padding:8px 10px;border-radius:10px;">
+      AKKIJI99 ek <b>100% Free-to-Play Offline App</b> hai. Koi real money ya payment nahi — neeche se kabhi bhi free Virtual Coins add karein!
+    </p>
+    <div class="packs">
+      <button class="pack" onclick="freeAdd(100)">+100<small>FREE</small></button>
+      <button class="pack" onclick="freeAdd(200)">+200<small>FREE</small></button>
+      <button class="pack" onclick="freeAdd(500)">+500<small>FREE</small></button>
+      <button class="pack" onclick="freeAdd(1000)">+1,000<small>FREE</small></button>
+      <button class="pack" onclick="freeAdd(10000)">+10,000<small>FREE</small></button>
+      <button class="pack" onclick="freeAdd(50000)">+50,000<small>FREE</small></button>
+    </div>
+    <div class="row">
+      <button class="btn btn-dark" style="flex:1" onclick="resetBal()">🔄 Reset 10,000</button>
+      <button class="btn btn-gold" style="flex:1" onclick="closeMods()">🎮 Play</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="guideMod" onclick="if(event.target===this)closeMods()">
+  <div class="msheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+      <b style="font-size:16px;color:var(--gold-l);">🤖 Aira — Hinglish Guide</b>
+      <div class="row">
+        <button class="btn btn-dark btn-sm" id="vBtn" onclick="toggleVoice()">🗣️ Voice: OFF</button>
+        <button class="ic-btn" onclick="closeMods()">✕</button>
+      </div>
+    </div>
+    <div class="chatbox" id="gChat"></div>
+    <div class="gchips">
+      <button class="gchip" onclick="askG('tour')">🏰 Tour</button>
+      <button class="gchip" onclick="askG('garuda')">🦅 Garuda</button>
+      <button class="gchip" onclick="askG('gems')">💎 Gems</button>
+      <button class="gchip" onclick="askG('fishing')">🐟 Fishing</button>
+      <button class="gchip" onclick="askG('superace')">🃏 Super Ace</button>
+      <button class="gchip" onclick="askG('aviator')">✈️ Aviator</button>
+      <button class="gchip" onclick="askG('mines')">💣 Mines</button>
+      <button class="gchip" onclick="askG('dt')">🐉 Dragon Tiger</button>
+      <button class="gchip" onclick="askG('coins')">🪙 Free Coins</button>
+    </div>
+    <div class="row">
+      <input id="gIn" style="flex:1;background:#0A0D1C;border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:9px;font-size:13px;" placeholder="Koi bhi game poochhein..." onkeydown="if(event.key==='Enter')sendG()" />
+      <button class="btn btn-gold btn-sm" onclick="sendG()">Ask</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const S = {
+  coins: parseInt(localStorage.getItem('ak99_c') || '10000', 10),
+  sound: localStorage.getItem('ak99_s') !== '0',
+  voice: false, cur: null, clean: null,
+  wheelDay: localStorage.getItem('ak99_wd') || ''
+};
+if (isNaN(S.coins) || S.coins < 0) S.coins = 10000;
+
+let actx = null;
+function initA() {
+  if (!actx) { const A = window.AudioContext || window.webkitAudioContext; if (A) actx = new A(); }
+  if (actx && actx.state === 'suspended') actx.resume().catch(()=>{});
+}
+document.addEventListener('pointerdown', initA, { passive:true });
+function beep(f, d=0.07, t='triangle', v=0.1, dl=0) {
+  if (!S.sound) return;
+  try {
+    initA(); if (!actx) return;
+    const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + dl;
+    o.type = t; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + d);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + d + 0.01);
+  } catch(e){}
+}
+const SFX = {
+  tap: () => beep(520, .05),
+  spin: () => { beep(320,.06,'sawtooth',.06); beep(460,.06,'triangle',.06,.06); },
+  win: () => { [523,659,784,1046].forEach((f,i)=>beep(f,.13,'triangle',.12,i*.06)); vib(45); },
+  lose: () => { beep(210,.15,'sawtooth',.09); beep(140,.2,'sawtooth',.09,.12); vib(60); },
+  coin: () => { beep(987,.06,'sine',.1); beep(1318,.11,'sine',.1,.05); }
+};
+function vib(ms) { try { if (window.AKKIJI_ANDROID) window.AKKIJI_ANDROID.vibrate(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
+function save() {
+  localStorage.setItem('ak99_c', String(S.coins));
+  localStorage.setItem('ak99_s', S.sound ? '1' : '0');
+  document.getElementById('wVal').textContent = S.coins.toLocaleString('en-IN');
+}
+function addC(n) { S.coins = Math.max(0, Math.floor(S.coins + n)); save(); }
+function spend(n) { if (S.coins < n) { toast('Coins kam hain! + dabakar Free Coins lein 🪙'); SFX.lose(); return false; } S.coins -= n; save(); return true; }
+let tt; function toast(m) { const e = document.getElementById('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>e.classList.remove('show'), 2200); }
+function toggleSound() { S.sound = !S.sound; document.getElementById('sndBtn').textContent = S.sound ? '🔊' : '🔇'; save(); }
+
+const GAMES = [
+  { id:'garuda', name:'Fortune Garuda', cat:'jili', tag:'JILI HOT', e:'🦅', d:'Garuda Wild & 15x Reel', bg:'linear-gradient(135deg,#7C2D12,#B45309,#451A03)' },
+  { id:'gems', name:'Fortune Gems', cat:'jili', tag:'TOP PICK', e:'💎', d:'Crown Wild & 15x Gems', bg:'linear-gradient(135deg,#4C1D95,#BE185D,#1E1B4B)' },
+  { id:'fishing', name:'Mega Fishing', cat:'fishing', tag:'ARCADE', e:'🦈', d:'Cannon Shoot Boss 50x', bg:'linear-gradient(135deg,#0E7490,#1D4ED8,#082F49)' },
+  { id:'superace', name:'Super Ace', cat:'jili', tag:'CASCADE', e:'🃏', d:'Gold Flip & 5x Combo', bg:'linear-gradient(135deg,#991B1B,#B45309,#1E1B4B)' },
+  { id:'aviator', name:'Aviator X', cat:'crash', tag:'CRASH', e:'✈️', d:'Cash Out Before Crash', bg:'linear-gradient(135deg,#9F1239,#4C1D95,#0F172A)' },
+  { id:'mines', name:'Royal Mines', cat:'crash', tag:'INSTANT', e:'💣', d:'Diamonds vs Bombs', bg:'linear-gradient(135deg,#065F46,#0F766E,#064E3B)' },
+  { id:'dt', name:'Dragon vs Tiger', cat:'table', tag:'TABLE', e:'🐉', d:'High Card • Tie 8x', bg:'linear-gradient(135deg,#7F1D1D,#9A3412,#1C1917)' },
+  { id:'wheel', name:'Lucky Wheel', cat:'table', tag:'DAILY', e:'🎡', d:'Free Daily Bonus Spin', bg:'linear-gradient(135deg,#854D0E,#A16207,#3B0764)' }
+];
+
+function renderGames(c='all') {
+  const arr = c==='all' ? GAMES : GAMES.filter(g=>g.cat===c);
+  document.getElementById('gGrid').innerHTML = arr.map(g=>`
+    <div class="gcard" onclick="openGame('${g.id}')">
+      <div class="gart" style="background:${g.bg}"><div class="gtag">${g.tag}</div><div class="gemo">${g.e}</div></div>
+      <div class="ginfo"><div class="gtitle">${g.name}</div><div class="gdesc">${g.d}</div></div>
+    </div>`).join('');
+}
+function filterGames(c, b) { SFX.tap(); document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderGames(c); }
+function stopCur() { if (S.clean) { try{S.clean();}catch(e){} S.clean = null; } }
+function setNav(id) { document.querySelectorAll('.nitem').forEach(x=>x.classList.remove('active')); const e=document.getElementById(id); if(e)e.classList.add('active'); }
+function goLobby() { SFX.tap(); stopCur(); S.cur=null; document.getElementById('stage').classList.remove('active'); document.getElementById('lobby').classList.remove('hidden'); setNav('n-lobby'); }
+function openGame(id) {
+  SFX.tap(); closeMods(); stopCur(); S.cur = id;
+  const g = GAMES.find(x=>x.id===id);
+  document.getElementById('stTitle').textContent = g ? g.e+' '+g.name : 'Game';
+  document.getElementById('lobby').classList.add('hidden');
+  document.getElementById('stage').classList.add('active');
+  setNav(id==='fishing'?'n-fish':'n-lobby');
+  const box = document.getElementById('gBox');
+  if (id==='garuda' || id==='gems') mSlot(box, id==='garuda');
+  else if (id==='fishing') mFish(box);
+  else if (id==='superace') mAce(box);
+  else if (id==='aviator') mAviator(box);
+  else if (id==='mines') mMines(box);
+  else if (id==='dt') mDT(box);
+  else if (id==='wheel') mWheel(box);
+}
+
+function mSlot(box, isG) {
+  const syms = isG
+    ? [{ic:'🦅',p:12,w:6,wild:1},{ic:'👑',p:8,w:10},{ic:'🛕',p:5,w:14},{ic:'🪙',p:3,w:18},{ic:'🔥',p:2,w:24},{ic:'🅰️',p:1.5,w:28}]
+    : [{ic:'👑',p:12,w:6,wild:1},{ic:'💎',p:8,w:10},{ic:'♦️',p:5,w:14},{ic:'🔷',p:3,w:18},{ic:'🟢',p:2,w:24},{ic:'⭐',p:1.5,w:28}];
+  let bet=100, ex=false, busy=false;
+  const pick = () => { let r=Math.random()*100; for(const s of syms){ r-=s.w; if(r<=0) return s; } return syms[5]; };
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;">
+      <b style="color:var(--gold)">5 Paylines • 4th Mult Reel</b>
+      <label style="color:#6EE7B7;font-weight:700;"><input type="checkbox" id="exC"> Extra Bet (1.5x)</label>
+    </div>
+    <div class="sframe">
+      <div class="rcol" id="c0"><div class="cell">${syms[0].ic}</div><div class="cell">${syms[1].ic}</div><div class="cell">${syms[2].ic}</div></div>
+      <div class="rcol" id="c1"><div class="cell">${syms[1].ic}</div><div class="cell">${syms[0].ic}</div><div class="cell">${syms[3].ic}</div></div>
+      <div class="rcol" id="c2"><div class="cell">${syms[2].ic}</div><div class="cell">${syms[1].ic}</div><div class="cell">${syms[0].ic}</div></div>
+      <div class="rcol mcol" id="c3"><div class="cell mc">2x</div><div class="cell mc mid">5x</div><div class="cell mc">10x</div></div>
+    </div>
+    <div class="status" id="sSt">Wild (${syms[0].ic}) sabse match karta hai!</div>
+    <div class="chips">${[50,100,250,500,1000].map(v=>`<button class="chip ${v===100?'active':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn btn-gold" style="width:100%" id="spBtn">🎰 SPIN (100)</button>`;
+  const st=box.querySelector('#sSt'), sb=box.querySelector('#spBtn'), ec=box.querySelector('#exC');
+  const upd = () => sb.textContent = `🎰 SPIN (${Math.round(bet*(ex?1.5:1))})`;
+  ec.onchange = () => { ex=ec.checked; SFX.tap(); upd(); };
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(busy)return; SFX.tap(); bet=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); upd(); });
+  sb.onclick = () => {
+    if(busy) return;
+    const cost = Math.round(bet*(ex?1.5:1));
+    if(!spend(cost)) return;
+    busy=true; SFX.spin(); st.textContent='Spinning...';
+    box.querySelectorAll('.cell').forEach(x=>x.classList.remove('win'));
+    setTimeout(()=>{
+      const g=[[pick(),pick(),pick()],[pick(),pick(),pick()],[pick(),pick(),pick()]];
+      const mp = ex ? [2,3,5,5,10,15] : [1,1,2,2,3,5,10,15];
+      const m0=mp[Math.floor(Math.random()*mp.length)], m1=mp[Math.floor(Math.random()*mp.length)], m2=mp[Math.floor(Math.random()*mp.length)];
+      for(let c=0;c<3;c++) for(let r=0;r<3;r++) box.querySelector('#c'+c).children[r].textContent=g[c][r].ic;
+      const mc=box.querySelector('#c3').children; mc[0].textContent=m0+'x'; mc[1].textContent=m1+'x'; mc[2].textContent=m2+'x';
+      const lines=[[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,0],[1,1],[2,2]],[[0,2],[1,1],[2,0]]];
+      let bw=0;
+      lines.forEach(ln=>{
+        const a=ln.map(([c,r])=>g[c][r]), nw=a.filter(x=>!x.wild);
+        const match = nw.length===0 ? syms[0] : (nw.every(x=>x.ic===nw[0].ic) ? nw[0] : null);
+        if(match){ bw+=Math.round((bet/5)*match.p); ln.forEach(([c,r])=>box.querySelector('#c'+c).children[r].classList.add('win')); }
+      });
+      const tw=bw*m1;
+      if(tw>0){ mc[1].classList.add('win'); addC(tw); SFX.win(); st.textContent=`🎉 WIN +${tw.toLocaleString('en-IN')} 🪙 (${m1}x!)`; }
+      else st.textContent=`Multiplier ${m1}x • Try again!`;
+      busy=false;
+    }, 450);
+  };
+}
+
+function mFish(box) {
+  let pow=50, frz=0, raf=null, ax=210, ay=130;
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px;">
+      <b style="color:#67E8F9">🎯 Tap ocean to shoot!</b><b id="fLog" style="color:var(--gold-l)">Boss Dragon 50x</b>
+    </div>
+    <div class="cbox"><canvas id="fC" width="420" height="310"></canvas></div>
+    <div class="chips" style="margin-top:9px;">${[10,50,100,500].map(v=>`<button class="chip ${v===50?'active':''}" data-v="${v}">⚡${v}</button>`).join('')}</div>
+    <button class="btn btn-dark btn-sm" style="width:100%" id="frzB">❄️ Freeze Ocean (5s)</button>`;
+  const cv=box.querySelector('#fC'), cx=cv.getContext('2d'), log=box.querySelector('#fLog');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ SFX.tap(); pow=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); });
+  box.querySelector('#frzB').onclick=()=>{ SFX.tap(); frz=performance.now()+5000; toast('❄️ Ocean Frozen!'); };
+  const FT=[{e:'🐠',m:3,hp:1,r:18,s:1.4},{e:'🐡',m:6,hp:2,r:21,s:1.1},{e:'🐙',m:10,hp:3,r:24,s:1.0},{e:'🦈',m:18,hp:4,r:27,s:1.25},{e:'🐉',m:50,hp:6,r:32,s:0.95}];
+  const fishes=[], buls=[], pops=[];
+  const spawn=()=>{ const ft=FT[Math.random()<0.08?4:Math.floor(Math.random()*4)], L=Math.random()<.5; fishes.push({...ft,x:L?-30:450,y:36+Math.random()*200,vx:(L?1:-1)*ft.s,hl:ft.hp}); };
+  for(let i=0;i<9;i++) spawn();
+  cv.addEventListener('pointerdown',e=>{
+    const rc=cv.getBoundingClientRect(), x=(e.clientX-rc.left)*(420/rc.width), y=(e.clientY-rc.top)*(310/rc.height);
+    if(!spend(pow)) return;
+    ax=x; ay=y; const a=Math.atan2(y-295,x-210);
+    buls.push({x:210,y:295,vx:Math.cos(a)*9,vy:Math.sin(a)*9,p:pow}); beep(660,.04,'square',.05);
+  });
+  function loop(t){
+    cx.fillStyle = t<frz ? '#0E4F6E' : '#052240'; cx.fillRect(0,0,420,310);
+    if(fishes.length<10 && Math.random()<.04) spawn();
+    for(let i=fishes.length-1;i>=0;i--){
+      const f=fishes[i]; if(t>=frz) f.x+=f.vx;
+      if(f.x<-50||f.x>470){ fishes.splice(i,1); continue; }
+      cx.font=Math.round(f.r*1.4)+'px serif'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(f.e,f.x,f.y);
+      cx.fillStyle='#FFE07A'; cx.font='bold 10px sans-serif'; cx.fillText(f.m+'x',f.x,f.y+f.r+6);
+    }
+    for(let i=buls.length-1;i>=0;i--){
+      const b=buls[i]; b.x+=b.vx; b.y+=b.vy;
+      if(b.x<0||b.x>420||b.y<0||b.y>310){ buls.splice(i,1); continue; }
+      cx.beginPath(); cx.arc(b.x,b.y,5,0,6.28); cx.fillStyle='#F5C542'; cx.fill();
+      for(let j=fishes.length-1;j>=0;j--){
+        const f=fishes[j];
+        if(Math.hypot(b.x-f.x,b.y-f.y)<f.r+5){
+          buls.splice(i,1); f.hl--;
+          if(f.hl<=0 || Math.random()<.3){ const w=b.p*f.m; addC(w); SFX.coin(); log.textContent=`${f.e} +${w} 🪙`; pops.push({x:f.x,y:f.y,t:'+'+w,l:36}); fishes.splice(j,1); }
+          break;
+        }
+      }
+    }
+    for(let i=pops.length-1;i>=0;i--){ const p=pops[i]; p.y-=1; p.l--; cx.fillStyle='#FDE047'; cx.font='bold 14px sans-serif'; cx.fillText(p.t,p.x,p.y); if(p.l<=0) pops.splice(i,1); }
+    const a=Math.atan2(ay-295,ax-210); cx.save(); cx.translate(210,296); cx.rotate(a+1.57); cx.fillStyle='#F5C542'; cx.fillRect(-6,-25,12,25); cx.restore();
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  S.clean=()=>cancelAnimationFrame(raf);
+}
+
+function mAce(box) {
+  const CS=[{l:'A',s:'♠',r:0,p:4},{l:'K',s:'♥',r:1,p:3},{l:'Q',s:'♦',r:1,p:2.5},{l:'J',s:'♣',r:0,p:2},{l:'10',s:'♠',r:0,p:1.5}];
+  let bet=100, busy=false;
+  const mk=()=>({...CS[Math.floor(Math.random()*CS.length)],g:Math.random()<.2,w:0});
+  let bd=Array.from({length:20},mk);
+  box.innerHTML=`<div class="acegrid" id="ag"></div><div class="status" id="as">3+ columns matching = Cascade Combo!</div>
+    <div class="chips">${[50,100,250,500].map(v=>`<button class="chip ${v===100?'active':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn btn-gold" style="width:100%" id="ab">🃏 SPIN SUPER ACE (100)</button>`;
+  const ag=box.querySelector('#ag'), st=box.querySelector('#as'), ab=box.querySelector('#ab');
+  const draw=(ws=new Set())=>{ ag.innerHTML=bd.map((c,i)=>`<div class="acard ${c.w?'wild':c.g?'gold':c.r?'red':''} ${ws.has(i)?'win':''}">${c.w?'🃏W':c.l+'<small>'+c.s+'</small>'}</div>`).join(''); };
+  draw();
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(busy)return; SFX.tap(); bet=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); ab.textContent=`🃏 SPIN SUPER ACE (${bet})`; });
+  ab.onclick=async()=>{
+    if(busy||!spend(bet)) return; busy=true; SFX.spin(); bd=Array.from({length:20},mk); draw();
+    let tot=0; const ms=[1,2,3,5];
+    for(let k=0;k<4;k++){
+      await new Promise(r=>setTimeout(r,320));
+      const ws=new Set(); let rb=0;
+      CS.forEach(sym=>{
+        let cols=0, idx=[];
+        for(let c=0;c<5;c++){
+          const h=[]; for(let r=0;r<4;r++){ const i=r*5+c; if(bd[i].w||bd[i].l===sym.l) h.push(i); }
+          if(h.length){ cols++; idx.push(...h); } else break;
+        }
+        if(cols>=3){ rb+=Math.round((bet/10)*sym.p*(cols-1)); idx.forEach(i=>ws.add(i)); }
+      });
+      if(!ws.size) break;
+      tot+=rb*ms[k]; draw(ws); SFX.win(); st.textContent=`🔥 Combo ${ms[k]}x • +${tot} 🪙`;
+      await new Promise(r=>setTimeout(r,380));
+      ws.forEach(i=>bd[i]=(bd[i].g&&!bd[i].w)?{l:'W',s:'',r:0,p:5,g:0,w:1}:mk()); draw();
+    }
+    if(tot>0){ addC(tot); st.textContent=`🎉 Total Win +${tot.toLocaleString('en-IN')} 🪙`; } else st.textContent='Try again!';
+    busy=false;
+  };
+}
+
+function mAviator(box) {
+  let bet=100, run=false, cashed=false, m=1, cr=2, t0=0, raf=null;
+  box.innerHTML=`
+    <div class="cbox"><canvas id="avC" width="420" height="210"></canvas>
+      <div id="avM" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px;font-weight:900;">1.00x</div>
+    </div>
+    <div class="status" id="avS">Jet crash hone se pehle Cash Out karein!</div>
+    <div class="chips">${[50,100,250,500].map(v=>`<button class="chip ${v===100?'active':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn btn-gold" style="width:100%" id="avB">✈️ LAUNCH JET (100)</button>`;
+  const cv=box.querySelector('#avC'), cx=cv.getContext('2d'), mm=box.querySelector('#avM'), st=box.querySelector('#avS'), ab=box.querySelector('#avB');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(run)return; SFX.tap(); bet=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); ab.textContent=`✈️ LAUNCH JET (${bet})`; });
+  const draw=(v,dead)=>{
+    cx.fillStyle='#090D1C'; cx.fillRect(0,0,420,210);
+    const p=Math.min(1,(v-1)/5), px=30+p*330, py=185-Math.pow(p,.85)*145;
+    cx.beginPath(); cx.moveTo(20,190); cx.quadraticCurveTo(px*.55,185,px,py); cx.strokeStyle=dead?'#E11D48':'#F5C542'; cx.lineWidth=4; cx.stroke();
+    cx.font='26px serif'; cx.textAlign='center'; cx.fillText(dead?'💥':'✈️',px,py-6);
+  }; draw(1,false);
+  function tick(ts){
+    if(!run)return;
+    m=Math.max(1,Math.pow(1.16,((ts-t0)/1000)*3.1));
+    mm.textContent=m.toFixed(2)+'x'; mm.style.color='#FFE07A';
+    if(!cashed) ab.textContent=`💰 CASH OUT (${Math.floor(bet*m)} 🪙)`;
+    draw(m,false);
+    if(m>=cr){
+      run=false; mm.textContent=cr.toFixed(2)+'x'; mm.style.color='#FB7185'; draw(cr,true);
+      if(!cashed){ SFX.lose(); st.textContent=`💥 CRASHED at ${cr.toFixed(2)}x`; }
+      ab.className='btn btn-gold'; ab.textContent=`✈️ LAUNCH JET (${bet})`; return;
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  ab.onclick=()=>{
+    if(!run){
+      if(!spend(bet))return; run=true; cashed=false; m=1;
+      cr=Math.random()<.15?1.1+Math.random()*.25:Math.min(20,1/(1-Math.random()*.9));
+      t0=performance.now(); SFX.spin(); ab.className='btn btn-green'; raf=requestAnimationFrame(tick);
+    } else if(!cashed){
+      cashed=true; const w=Math.floor(bet*m); addC(w); SFX.win();
+      st.textContent=`✅ Cashed Out ${m.toFixed(2)}x (+${w} 🪙)`; ab.className='btn btn-dark'; ab.textContent=`✅ WON +${w} 🪙`;
+    }
+  };
+  S.clean=()=>{ run=false; cancelAnimationFrame(raf); };
+}
+
+function mMines(box) {
+  let bet=100, mc=3, on=false, rev=0, bombs=new Set();
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;font-size:12px;">
+      <span>Bombs: <select id="ms" style="background:#0A0D1C;color:#FFE07A;border:1px solid var(--gold);border-radius:6px;"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></span>
+      <b id="mm" style="color:#6EE7B7">Tap 💎 Diamonds</b>
+    </div>
+    <div class="mgrid" id="mg"></div>
+    <div class="status" id="mst">Start dabakar Diamonds khojein!</div>
+    <div class="chips">${[50,100,250,500].map(v=>`<button class="chip ${v===100?'active':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn btn-gold" style="width:100%" id="mb">💣 START MINES (100)</button>`;
+  const mg=box.querySelector('#mg'), mst=box.querySelector('#mst'), mb=box.querySelector('#mb'), ms=box.querySelector('#ms');
+  const mult=k=>{ let r=1; for(let i=0;i<k;i++) r*=(25-i)/(25-mc-i); return Math.max(1,r*.96); };
+  const draw=(all=false)=>{
+    mg.innerHTML='';
+    for(let i=0;i<25;i++){
+      const d=document.createElement('div'); d.className='mtile'+(all&&bombs.has(i)?' bomb':''); d.textContent=all?(bombs.has(i)?'💣':'💎'):'❓';
+      d.onclick=()=>{
+        if(!on||d.classList.contains('safe'))return;
+        if(bombs.has(i)){ on=false; SFX.lose(); draw(true); mst.textContent='💥 BOOM! Bomb mil gaya!'; mb.className='btn btn-gold'; mb.textContent=`💣 START MINES (${bet})`; }
+        else { rev++; d.classList.add('safe'); d.textContent='💎'; SFX.coin(); const w=Math.floor(bet*mult(rev)); mst.textContent=`💎 ${rev} safe • ${w} 🪙`; mb.className='btn btn-green'; mb.textContent=`💰 CASH OUT (${w} 🪙)`; }
+      };
+      mg.appendChild(d);
+    }
+  }; draw(false);
+  ms.onchange=()=>{ if(on){ms.value=mc;return;} mc=+ms.value; };
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(on)return; SFX.tap(); bet=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); mb.textContent=`💣 START MINES (${bet})`; });
+  mb.onclick=()=>{
+    if(!on){ if(!spend(bet))return; on=true; rev=0; bombs=new Set(); while(bombs.size<mc) bombs.add(Math.floor(Math.random()*25)); draw(false); mb.className='btn btn-dark'; mb.textContent='Tap Tiles...'; }
+    else if(rev>0){ const w=Math.floor(bet*mult(rev)); on=false; addC(w); SFX.win(); draw(true); mst.textContent=`🎉 Cashed Out +${w} 🪙`; mb.className='btn btn-gold'; mb.textContent=`💣 START MINES (${bet})`; }
+  };
+}
+
+function mDT(box) {
+  let bet=100, pick='dragon', busy=false;
+  const rk=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], su=['♠','♥','♦','♣'];
+  box.innerHTML=`
+    <div class="dtarena"><div><b style="color:#FCA5A5">🐉 DRAGON</b><div class="dtcard" id="dc">?</div></div>
+      <b style="color:var(--gold);font-size:18px;">VS</b>
+      <div><b style="color:#FDBA74">🐅 TIGER</b><div class="dtcard" id="tc">?</div></div></div>
+    <div class="dtbtns">
+      <div class="dtopt sel" data-p="dragon" style="background:#7F1D1D">🐉 DRAGON<br><small>2x</small></div>
+      <div class="dtopt" data-p="tie" style="background:#065F46">🤝 TIE<br><small>8x</small></div>
+      <div class="dtopt" data-p="tiger" style="background:#9A3412">🐅 TIGER<br><small>2x</small></div>
+    </div>
+    <div class="status" id="ds">Pick Dragon, Tiger ya Tie!</div>
+    <div class="chips">${[50,100,250,500].map(v=>`<button class="chip ${v===100?'active':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn btn-gold" style="width:100%" id="db">🎴 DEAL (100)</button>`;
+  const dc=box.querySelector('#dc'), tc=box.querySelector('#tc'), ds=box.querySelector('#ds'), db=box.querySelector('#db');
+  box.querySelectorAll('.dtopt').forEach(o=>o.onclick=()=>{ SFX.tap(); pick=o.dataset.p; box.querySelectorAll('.dtopt').forEach(x=>x.classList.remove('sel')); o.classList.add('sel'); });
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ if(busy)return; SFX.tap(); bet=+b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); db.textContent=`🎴 DEAL (${bet})`; });
+  db.onclick=()=>{
+    if(busy||!spend(bet))return; busy=true; SFX.spin(); dc.className='dtcard'; tc.className='dtcard'; dc.textContent='🂠'; tc.textContent='🂠';
+    setTimeout(()=>{
+      const dv=Math.floor(Math.random()*13), tv=Math.floor(Math.random()*13), dsu=su[Math.floor(Math.random()*4)], tsu=su[Math.floor(Math.random()*4)];
+      dc.className='dtcard rev '+(dsu==='♥'||dsu==='♦'?'red':''); dc.innerHTML=`<div>${rk[dv]}</div><div>${dsu}</div>`;
+      tc.className='dtcard rev '+(tsu==='♥'||tsu==='♦'?'red':''); tc.innerHTML=`<div>${rk[tv]}</div><div>${tsu}</div>`;
+      const res=dv>tv?'dragon':tv>dv?'tiger':'tie';
+      if(pick===res){ const w=bet*(res==='tie'?8:2); addC(w); SFX.win(); ds.textContent=`🎉 ${res.toUpperCase()} WINS! +${w} 🪙`; }
+      else { SFX.lose(); ds.textContent=`${res.toUpperCase()} jeeta!`; }
+      busy=false;
+    }, 450);
+  };
+}
+
+function mWheel(box) {
+  const SL=[{l:'2x',m:2,c:'#991B1B'},{l:'0.5x',m:.5,c:'#1E293B'},{l:'5x',m:5,c:'#B45309'},{l:'0x',m:0,c:'#312E81'},{l:'3x',m:3,c:'#065F46'},{l:'1.5x',m:1.5,c:'#374151'},{l:'10x',m:10,c:'#CA8A04'},{l:'1x',m:1,c:'#4C1D95'}];
+  let bet=100, ang=0, busy=false; const today=new Date().toISOString().slice(0,10);
+  box.innerHTML=`<div style="text-align:center;"><div style="font-size:22px;margin-bottom:-8px;">🔻</div><canvas id="wC" width="280" height="280" style="max-width:250px;margin:0 auto;"></canvas></div>
+    <div class="status" id="ws">Free Daily Spin ya Coin Spin karein!</div>
+    <div class="row"><button class="btn btn-green" style="flex:1" id="fw">🎁 Free Daily</button><button class="btn btn-gold" style="flex:1" id="pw">🎡 Spin (100)</button></div>`;
+  const cv=box.querySelector('#wC'), cx=cv.getContext('2d'), ws=box.querySelector('#ws'), fw=box.querySelector('#fw');
+  if(S.wheelDay===today){ fw.disabled=true; fw.textContent='✅ Done Today'; fw.style.opacity='.55'; }
+  function draw(r){
+    cx.clearRect(0,0,280,280); const st=6.28318/SL.length;
+    SL.forEach((s,i)=>{
+      const a0=r+i*st-1.5708, a1=a0+st;
+      cx.beginPath(); cx.moveTo(140,140); cx.arc(140,140,128,a0,a1); cx.fillStyle=s.c; cx.fill(); cx.strokeStyle='#F5C542'; cx.lineWidth=2; cx.stroke();
+      cx.save(); cx.translate(140,140); cx.rotate(a0+st/2); cx.fillStyle='#FFF7D6'; cx.font='bold 15px sans-serif'; cx.textAlign='right'; cx.fillText(s.l,112,5); cx.restore();
+    });
+    cx.beginPath(); cx.arc(140,140,22,0,6.283); cx.fillStyle='#F5C542'; cx.fill();
+    cx.fillStyle='#1A1002'; cx.font='900 17px sans-serif'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText('A',140,141);
+  } draw(0);
+  function go(free){
+    if(busy)return; if(!free&&!spend(bet))return;
+    if(free){ S.wheelDay=today; localStorage.setItem('ak99_wd',today); fw.disabled=true; fw.textContent='✅ Done Today'; fw.style.opacity='.55'; }
+    busy=true; SFX.spin(); const ti=Math.floor(Math.random()*SL.length), st=6.28318/SL.length;
+    const stop=6.28318-(ti*st+st/2), sa=ang%6.28318, tot=31.415+((stop-sa+6.28318)%6.28318), t0=performance.now();
+    (function an(now){
+      const p=Math.min(1,(now-t0)/2200); ang=sa+tot*(1-Math.pow(1-p,3)); draw(ang);
+      if(p<1) requestAnimationFrame(an);
+      else { busy=false; const sl=SL[ti], w=free?Math.max(500,Math.floor(500*Math.max(1,sl.m))):Math.floor(bet*sl.m);
+        if(w>0){ addC(w); SFX.win(); ws.textContent=`🎉 ${sl.l} • +${w} 🪙!`; } else { SFX.lose(); ws.textContent='0x — Try again!'; } }
+    })(performance.now());
+  }
+  fw.onclick=()=>go(true); box.querySelector('#pw').onclick=()=>go(false);
+}
+
+function openCoins(){ SFX.tap(); closeMods(); document.getElementById('coinMod').classList.add('open'); setNav('n-coins'); }
+function freeAdd(n){ addC(n); SFX.coin(); toast(`+${n.toLocaleString('en-IN')} Free Virtual Coins added! 🪙`); }
+function resetBal(){ S.coins=10000; save(); SFX.tap(); toast('Wallet reset to 10,000 🪙'); }
+
+const KB = {
+  tour:'Namaste! Main Aira hoon, aapki AKKIJI99 Guide 👑 Ismein 8 offline free-to-play games hain: Fortune Garuda, Fortune Gems, Mega Fishing, Super Ace, Aviator X, Royal Mines, Dragon vs Tiger aur Lucky Wheel! Upar + button se kabhi bhi free virtual coins refill kar sakte hain.',
+  garuda:'🦅 Fortune Garuda: 3x3 reels aur 4th Multiplier Reel (1x–15x). Garuda Wild sabhi symbols ke saath match hota hai. Extra Bet ON karne se bade multipliers zyada aate hain.',
+  gems:'💎 Fortune Gems: 5 paylines + 4th Multiplier Reel slot hai. Crown (👑) Wild symbol sabse zyada virtual coins deta hai.',
+  fishing:'🐟 Mega Fishing: Ocean mein jahan tap karenge cannon wahan fire karega! Freeze button se sabhi fish 5s ke liye ruk jati hain — Gold Dragon Boss 50x deta hai!',
+  superace:'🃏 Super Ace: 3+ continuous columns mein same card par Cascade Combo (1x→2x→3x→5x) chalta hai aur Golden Cards Wild ban jate hain.',
+  aviator:'✈️ Aviator X: Jet udne par multiplier badhta hai — crash hone se pehle green CASH OUT button dabayein!',
+  mines:'💣 Royal Mines: Bombs select karein aur 💎 Diamonds par tap karein — bomb se pehle kabhi bhi Cash Out kar lein.',
+  dt:'🐉 Dragon vs Tiger: Bada card jeetta hai (K sabse bada, A sabse chhota). Dragon/Tiger 2x aur Tie 8x deta hai.',
+  coins:'🪙 Free Coins: Ye 100% offline virtual coin app hai. Top bar ke + button se 100 se 50,000 tak free coins turant le sakte hain!'
+};
+function addM(t, who='bot'){
+  const b=document.getElementById('gChat'), d=document.createElement('div'); d.className='msg '+who; d.textContent=t; b.appendChild(d); b.scrollTop=b.scrollHeight;
+  if(who==='bot'&&S.voice&&window.speechSynthesis){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='hi-IN'; speechSynthesis.speak(u); }catch(e){} }
+}
+function openGuide(){ SFX.tap(); closeMods(); const b=document.getElementById('gChat'); if(!b.children.length) addM(KB.tour); document.getElementById('guideMod').classList.add('open'); setNav('n-guide'); }
+function openGuideCur(){ openGuide(); if(S.cur&&KB[S.cur]) addM(KB[S.cur]); }
+function askG(k){ SFX.tap(); if(KB[k]) addM(KB[k]); }
+function sendG(){
+  const i=document.getElementById('gIn'), q=i.value.trim(); if(!q)return; i.value=''; addM(q,'usr');
+  const l=q.toLowerCase(); let a=KB.tour;
+  if(l.includes('garuda'))a=KB.garuda; else if(l.includes('gem'))a=KB.gems; else if(l.includes('fish'))a=KB.fishing;
+  else if(l.includes('ace'))a=KB.superace; else if(l.includes('aviat')||l.includes('jet'))a=KB.aviator;
+  else if(l.includes('mine'))a=KB.mines; else if(l.includes('tiger')||l.includes('dragon'))a=KB.dt; else if(l.includes('coin')||l.includes('free'))a=KB.coins;
+  setTimeout(()=>addM(a),200);
+}
+function toggleVoice(){ S.voice=!S.voice; document.getElementById('vBtn').textContent=S.voice?'🗣️ Voice: ON':'🗣️ Voice: OFF'; }
+function closeMods(){ document.querySelectorAll('.mbg').forEach(x=>x.classList.remove('open')); }
+window.AKKIJI_HANDLE_BACK=()=>{ if(document.querySelector('.mbg.open')){closeMods();return true;} if(S.cur){goLobby();return true;} return false; };
+
+save(); document.getElementById('sndBtn').textContent=S.sound?'🔊':'🔇'; renderGames('all');
+let jpv=9842500; setInterval(()=>{ jpv+=Math.floor(Math.random()*120)+15; document.getElementById('jpVal').textContent='🪙 '+jpv.toLocaleString('en-IN'); },1400);
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),950);
+</script>
+</body>
+</html>
