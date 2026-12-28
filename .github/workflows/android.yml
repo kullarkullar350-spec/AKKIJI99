@@ -28,7 +28,7 @@ jobs:
         run: |
           unzip -q AKKIJI99_Android_Starter.zip -d project
           sed -i '/id("com.google.gms.google-services")/d' project/app/build.gradle.kts
-
+sed -i 's/VERSION_1_8/VERSION_17/g' project/app/build.gradle.kts
       - name: Build APK
         run: gradle -p project :app:assembleDebug
 
