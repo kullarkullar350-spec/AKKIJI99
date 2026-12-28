@@ -30,11 +30,25 @@ jobs:
           unzip -q AKKIJI99_Android_Starter.zip -d project
           python3 - <<'PY'
           from pathlib import Path
+
           p = Path("project/app/build.gradle.kts")
           s = p.read_text()
-          s = s.replace("JavaVersion.VERSION_1_8", "JavaVersion.VERSION_17")
-          s = s.replace('jvmTarget = "1.8"', 'jvmTarget = "17"')
-          s = s.replace('jvmTarget = "1.8"', 'jvmTarget = "17"')
+
+          lines = [
+              line for line in s.splitlines()
+              if "com.google.gms.google-services" not in line
+          ]
+          s = "\n".join(lines) + "\n"
+
+          s = s.replace(
+              "JavaVersion.VERSION_1_8",
+              "JavaVersion.VERSION_17"
+          )
+          s = s.replace(
+              'jvmTarget = "1.8"',
+              'jvmTarget = "17"'
+          )
+
           p.write_text(s)
           PY
 
@@ -46,4 +60,3 @@ jobs:
         with:
           name: AKKIJI99-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
-
