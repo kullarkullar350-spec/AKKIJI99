@@ -1,4 +1,3 @@
-
 name: AKKIJI 99 APK Builder
 
 on:
@@ -25,38 +24,56 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Project
+      - name: Extract and Patch Project
         run: |
-          unzip -q AKKIJI99_Android_Starter.zip -d project
+          unzip -qo AKKIJI99_Android_Starter.zip -d project
+
           python3 - <<'PY'
+          import os
+          import sys
           from pathlib import Path
 
-          p = Path("project/app/build.gradle.kts")
-          s = p.read_text()
+          matches = list(Path("project").rglob("app/build.gradle.kts"))
+          if not matches:
+              sys.exit("Error: app/build.gradle.kts not found inside AKKIJI99_Android_Starter.zip")
 
-          lines = [
+          p = matches[0]
+          project_root = p.parent.parent
+
+          with open(os.environ["GITHUB_ENV"], "a") as env_file:
+              env_file.write(f"PROJECT_ROOT={project_root}\n")
+
+          s = p.read_text()
+          s = "\n".join(
               line for line in s.splitlines()
               if "com.google.gms.google-services" not in line
-          ]
-          s = "\n".join(lines) + "\n"
-
-          s = s.replace(
-              "JavaVersion.VERSION_1_8",
-              "JavaVersion.VERSION_17"
-          )
-          s = s.replace(
-              'jvmTarget = "1.8"',
-              'jvmTarget = "17"'
           )
 
-          p.write_text(s)
+          s += """
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+
+          tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+              compilerOptions {
+                  jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+              }
+          }
+          """
+
+          p.write_text(s + "\n")
           PY
 
       - name: Build APK
-        run: gradle -p project :app:assembleDebug
+        run: gradle -p "$PROJECT_ROOT" :app:assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AKKIJI99-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.PROJECT_ROOT }}/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
