@@ -1,0 +1,2170 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AKKIJI01 — Luxury Online Casino &amp; Arcade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-light: #fff6c2;
+      --gold-mid: #e6b422;
+      --gold-deep: #8f5c00;
+      --obsidian: #07060b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea { user-select: text; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(140, 15, 45, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 0%, #1c1026 0%, #0a0812 52%, #040307 100%);
+      color: #f8f5ec;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-royal { font-family: 'Cinzel', serif; }
+    .font-arcade { font-family: 'Orbitron', sans-serif; }
+    .font-hud { font-family: 'Rajdhani', sans-serif; }
+
+    .text-gold-metal {
+      background: linear-gradient(180deg, #ffffff 0%, #fff1a8 22%, #e8b923 52%, #9e6b00 80%, #ffdf73 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 #3a2200) drop-shadow(0 6px 14px rgba(230, 180, 34, 0.45));
+    }
+
+    .lux-panel {
+      background: linear-gradient(180deg, rgba(22, 18, 30, 0.96) 0%, rgba(9, 8, 14, 0.98) 100%);
+      border: 1.5px solid rgba(230, 180, 34, 0.6);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 194, 0.25),
+        inset 0 0 28px rgba(0, 0, 0, 0.75),
+        0 12px 32px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .temple-stone-frame {
+      background: linear-gradient(180deg, #2b180c 0%, #140b06 50%, #1f1108 100%);
+      border: 2.5px solid #d4a017;
+      box-shadow:
+        inset 0 0 36px rgba(212, 160, 23, 0.22),
+        0 0 28px rgba(212, 160, 23, 0.2),
+        0 14px 36px rgba(0, 0, 0, 0.9);
+    }
+
+    .casino-felt {
+      background: radial-gradient(circle at 50% 35%, #0e5232 0%, #072e1c 62%, #03140c 100%);
+      border: 2.5px solid #c99a1e;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fff2b2 0%, #e6b422 46%, #a87100 54%, #d99b00 100%);
+      color: #1f1100;
+      border: 1.5px solid #fff6cc;
+      box-shadow: 0 3px 0 #5c3b00, 0 6px 16px rgba(230, 180, 34, 0.35), inset 0 1px 2px rgba(255,255,255,0.85);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn-gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #5c3b00; }
+    .btn-gold:disabled { filter: grayscale(0.75) brightness(0.6); cursor: not-allowed; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #7ef2a6 0%, #159947 48%, #0b662d 55%, #12873e 100%);
+      color: #031f0d;
+      border: 1.5px solid #b8ffd0;
+      box-shadow: 0 3px 0 #043616, 0 6px 16px rgba(21, 153, 71, 0.4), inset 0 1px 2px rgba(255,255,255,0.7);
+      transition: transform 0.1s ease;
+    }
+    .btn-emerald:active:not(:disabled) { transform: translateY(2px); }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #ff7086 0%, #b81131 50%, #73061b 100%);
+      color: #ffffff;
+      border: 1.5px solid #ffb3bf;
+      box-shadow: 0 3px 0 #3d020d, 0 6px 16px rgba(184, 17, 49, 0.4);
+    }
+    .btn-crimson:active:not(:disabled) { transform: translateY(2px); }
+
+    .btn-spin-lux {
+      background: radial-gradient(circle at 32% 24%, #fff7c4 0%, #e6b422 45%, #8c5800 85%, #4a2a00 100%);
+      border: 3px solid #fff2b2;
+      box-shadow: 0 0 24px rgba(230, 180, 34, 0.65), 0 5px 0 #4a2a00, inset 0 3px 8px rgba(255,255,255,0.85);
+      transition: transform 0.12s ease;
+    }
+    .btn-spin-lux:active:not(:disabled) { transform: scale(0.95) translateY(2px); }
+
+    @keyframes reelSpinBlur {
+      0% { transform: translateY(0); filter: blur(1px); }
+      50% { transform: translateY(-10px); filter: blur(2.5px); }
+      100% { transform: translateY(6px); filter: blur(1px); }
+    }
+    .spinning-cell { animation: reelSpinBlur 0.1s linear infinite; }
+
+    @keyframes winGlowPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 12px #e6b422, inset 0 0 12px #e6b422; }
+      50% { transform: scale(1.06); box-shadow: 0 0 26px #fff2b2, inset 0 0 20px #ffb800; }
+    }
+    .win-cell { animation: winGlowPulse 0.55s ease-in-out infinite; border-color: #fff2b2 !important; z-index: 5; }
+
+    @keyframes tickerMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track { display: flex; width: max-content; animation: tickerMarquee 32s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-9px, -6px); }
+      40% { transform: translate(9px, 6px); }
+      60% { transform: translate(-6px, 5px); }
+      80% { transform: translate(6px, -5px); }
+    }
+    .shake-active { animation: screenShake 0.42s ease-in-out both; }
+
+    @keyframes flashFade { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+    .impact-flash { animation: flashFade 0.55s ease-out forwards; }
+
+    @keyframes championRise {
+      0% { transform: translateY(80px) scale(0.55); opacity: 0; }
+      65% { transform: translateY(-8px) scale(1.05); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .champion-anim { animation: championRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .cabinet-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .cabinet-card:hover { transform: translateY(-4px); border-color: #fff2b2; box-shadow: 0 12px 28px rgba(230, 180, 34, 0.28); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #07060b; }
+    ::-webkit-scrollbar-thumb { background: #8f5c00; border-radius: 99px; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+
+  <!-- 60FPS BACKGROUND LUXURY VFX CANVAS -->
+  <canvas id="bg-vfx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+  <!-- 1. TOP LIVE WINNING ANNOUNCEMENT MARQUEE -->
+  <div id="win-announce-bar" class="w-full bg-gradient-to-r from-[#1a0d00] via-[#2b1700] to-[#1a0d00] border-b border-amber-500/50 py-1.5 overflow-hidden text-xs relative z-50">
+    <div id="global-win-ticker" class="ticker-track flex items-center gap-10 px-4 text-amber-100 font-medium"></div>
+  </div>
+
+  <!-- 2. MAIN TOP HUD HEADER -->
+  <header class="sticky top-0 z-40 w-full bg-gradient-to-b from-[#171222]/95 to-[#09070f]/95 backdrop-blur-md border-b border-amber-500/45 shadow-2xl px-2 sm:px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Left: Back + Player Profile & Live Rank Pill -->
+      <div class="flex items-center gap-2">
+        <button id="btn-back-lobby" onclick="goToLobby()" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-950/80 border border-amber-500/60 text-amber-200 font-hud font-bold text-xs tracking-wider hover:bg-amber-900/70">
+          ◀ LOBBY
+        </button>
+        <button onclick="openProfileModal()" class="flex items-center gap-2 bg-black/65 border border-amber-500/50 rounded-xl px-2.5 py-1 hover:border-amber-300 transition">
+          <div id="hud-avatar-svg" class="w-8 h-8 rounded-lg overflow-hidden border border-amber-400/70 bg-black flex items-center justify-center shrink-0"></div>
+          <div class="text-left leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span id="hud-name" class="text-xs font-bold text-amber-50 max-w-[88px] truncate">Guest</span>
+              <span class="px-1.5 py-0.2 rounded bg-amber-500/25 border border-amber-400/60 text-[9px] font-arcade text-amber-300">VIP <span id="hud-level">1</span></span>
+            </div>
+            <div class="text-[10px] font-mono text-amber-300/80">UID: <span id="hud-uid">--------</span></div>
+          </div>
+        </button>
+        <button onclick="openLeaderboardModal()" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/60 text-amber-300 font-arcade text-[10px] hover:bg-amber-500/25 transition">
+          <span>RANK</span>
+          <strong id="hud-rank-pill" class="text-white">#--</strong>
+        </button>
+      </div>
+
+      <!-- Center: Brand Crest -->
+      <div onclick="goToLobby()" class="cursor-pointer hidden lg:flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-200 via-amber-500 to-amber-900 p-0.5 shadow-[0_0_16px_rgba(230,180,34,0.45)]">
+          <div class="w-full h-full rounded-[6px] bg-[#0d0a14] flex items-center justify-center font-royal font-black text-xl text-gold-metal">A</div>
+        </div>
+        <div>
+          <div class="font-royal font-black text-xl tracking-[0.16em] text-gold-metal leading-none">AKKIJI01</div>
+          <div class="text-[9px] font-hud tracking-[0.25em] text-amber-300/75 uppercase">Royal VIP Casino</div>
+        </div>
+      </div>
+
+      <!-- Right: Balance + ADD COIN + LEADERBOARD + TASKS + SFX/VOX -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <div class="flex items-center gap-1.5 bg-black/75 border border-amber-400/75 rounded-xl px-2.5 py-1 shadow-[0_0_12px_rgba(230,180,34,0.2)]">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="10" fill="url(#coinGradHud)" stroke="#fff3b0" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" fill="#4a2a00" font-size="11" font-weight="900" font-family="Cinzel">A</text><defs><radialGradient id="coinGradHud" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff8cc"/><stop offset="55%" stop-color="#e6b422"/><stop offset="100%" stop-color="#8c5800"/></radialGradient></defs></svg>
+          <span id="hud-coins" class="font-arcade text-xs sm:text-sm text-amber-300">500</span>
+        </div>
+
+        <button onclick="openAddCoinModal()" class="btn-emerald px-2.5 sm:px-3 py-1.5 rounded-xl font-arcade text-[10px] sm:text-xs font-black tracking-wide">
+          + ADD COIN
+        </button>
+
+        <button onclick="openLeaderboardModal()" class="btn-gold px-2.5 sm:px-3 py-1.5 rounded-xl font-arcade text-[10px] sm:text-xs font-black tracking-wide">
+          🏆 LEADERBOARD
+        </button>
+
+        <button onclick="openTasksModal()" class="relative px-2.5 py-1.5 rounded-xl bg-amber-950/70 border border-amber-400/70 text-amber-200 font-hud font-bold text-xs tracking-wider hover:bg-amber-900/60">
+          TASKS
+          <span id="tasks-notif-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-black animate-pulse"></span>
+        </button>
+
+        <button id="btn-sfx" onclick="toggleSfx()" class="px-2 py-1.5 rounded-xl bg-black/65 border border-amber-500/40 text-[10px] font-arcade text-amber-200" title="Toggle Sound Effects">🔊 SFX</button>
+        <button id="btn-voice" onclick="toggleVoice()" class="px-2 py-1.5 rounded-xl bg-black/65 border border-cyan-500/40 text-[10px] font-arcade text-cyan-200" title="Toggle Winning Vocals">🗣️ VOX</button>
+      </div>
+    </div>
+
+    <!-- QUICK VFX & VOCAL TEST STRIP -->
+    <div class="max-w-7xl mx-auto mt-1.5 pt-1.5 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-2 text-[10px]">
+      <div class="flex items-center gap-1.5 text-amber-300/80 font-arcade tracking-wider flex-wrap">
+        <span>VFX &amp; VOCAL TEST:</span>
+        <button onclick="SFX.airWhoosh(); showToast('Air Entry Whoosh Played!')" class="px-2 py-0.5 rounded bg-sky-950/80 border border-sky-400/60 text-sky-200 hover:brightness-125">AIR SFX</button>
+        <button onclick="triggerCinematicWin('big', 5000)" class="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-400/60 text-amber-200 hover:brightness-125">BIG WIN</button>
+        <button onclick="triggerCinematicWin('mega', 25000)" class="px-2 py-0.5 rounded bg-orange-950/80 border border-orange-400/60 text-orange-200 hover:brightness-125">MEGA WIN</button>
+        <button onclick="triggerCinematicWin('ultra', 150000)" class="px-2 py-0.5 rounded bg-rose-950/80 border border-rose-400/60 text-rose-200 hover:brightness-125">ULTRA MEGA WIN</button>
+      </div>
+      <div class="text-amber-200/70 font-hud hidden sm:block">12 Realistic Games • 40% Win Engine • 9,694,829,106 Coin Grand Target</div>
+    </div>
+  </header>
+
+  <!-- 3. LIVE 5-TIER PROGRESSIVE JACKPOT BAR -->
+  <div class="w-full bg-gradient-to-r from-[#0e0a16] via-[#1c1229] to-[#0e0a16] border-b border-amber-500/30 py-1.5 px-2 overflow-x-auto relative z-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-5 gap-1.5 min-w-[500px]">
+      <div class="rounded-lg bg-gradient-to-b from-amber-500/20 to-black/70 border border-amber-400/70 px-2 py-1 text-center">
+        <div class="text-[9px] font-arcade text-amber-300 tracking-widest">GRAND</div>
+        <div id="jp-grand" class="font-arcade text-[11px] sm:text-xs text-white">691,774,556</div>
+      </div>
+      <div class="rounded-lg bg-gradient-to-b from-rose-600/20 to-black/70 border border-rose-500/60 px-2 py-1 text-center">
+        <div class="text-[9px] font-arcade text-rose-300 tracking-widest">MEGA</div>
+        <div id="jp-mega" class="font-arcade text-[11px] sm:text-xs text-white">81,723,754</div>
+      </div>
+      <div class="rounded-lg bg-gradient-to-b from-purple-600/20 to-black/70 border border-purple-400/60 px-2 py-1 text-center">
+        <div class="text-[9px] font-arcade text-purple-300 tracking-widest">MAJOR</div>
+        <div id="jp-major" class="font-arcade text-[11px] sm:text-xs text-white">1,988,756</div>
+      </div>
+      <div class="rounded-lg bg-gradient-to-b from-sky-600/20 to-black/70 border border-sky-400/60 px-2 py-1 text-center">
+        <div class="text-[9px] font-arcade text-sky-300 tracking-widest">MINOR</div>
+        <div id="jp-minor" class="font-arcade text-[11px] sm:text-xs text-white">753,045</div>
+      </div>
+      <div class="rounded-lg bg-gradient-to-b from-emerald-600/20 to-black/70 border border-emerald-400/60 px-2 py-1 text-center">
+        <div class="text-[9px] font-arcade text-emerald-300 tracking-widest">MINI</div>
+        <div id="jp-mini" class="font-arcade text-[11px] sm:text-xs text-white">23,766</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MAIN CONTENT AREA -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 pb-12 relative z-10">
+
+    <!-- VIEW 1: LUXURY LOBBY -->
+    <section id="view-lobby" class="space-y-5">
+      <div class="relative rounded-2xl overflow-hidden temple-stone-frame p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(230,180,34,0.22),transparent_60%)] pointer-events-none"></div>
+        <div class="relative z-10 text-center md:text-left max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-amber-400/60 text-amber-300 text-[10px] font-arcade tracking-widest mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            AKKIJI01 VIP ONLINE • 40% WIN ENGINE
+          </div>
+          <h1 class="font-royal font-black text-3xl sm:text-5xl text-gold-metal leading-tight">
+            AKKI GARUDA 1000
+          </h1>
+          <p class="text-amber-100/80 text-xs sm:text-sm mt-2 leading-relaxed">
+            Play 12 luxury Las Vegas &amp; JILI casino games. Climb the <strong class="text-amber-300">Live Hall of Fame Leaderboard</strong> &amp; collect <strong class="text-amber-300">9,694,829,106 Coins</strong> to unlock the <strong class="text-amber-300">Shandaar Royal Empire Trophy</strong>.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <button onclick="openGame('garuda')" class="btn-gold px-6 py-2.5 rounded-xl font-arcade text-xs sm:text-sm tracking-wider">PLAY AKKI GARUDA</button>
+            <button onclick="openLeaderboardModal()" class="px-5 py-2.5 rounded-xl bg-amber-950/70 border border-amber-400/70 text-amber-200 font-arcade text-xs sm:text-sm">🏆 HALL OF FAME</button>
+            <button onclick="openTasksModal()" class="btn-emerald px-5 py-2.5 rounded-xl font-arcade text-xs sm:text-sm">SHANDAAR TASKS</button>
+          </div>
+        </div>
+        <div id="lobby-garuda-art" class="relative z-10 w-44 h-40 sm:w-56 sm:h-48 flex items-center justify-center shrink-0"></div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterLobby('all')" id="tab-all" class="lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] btn-gold">ALL (12)</button>
+          <button onclick="filterLobby('jili')" id="tab-jili" class="lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] bg-black/60 border border-amber-500/40 text-amber-200">JILI SLOTS (6)</button>
+          <button onclick="filterLobby('arcade')" id="tab-arcade" class="lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] bg-black/60 border border-amber-500/40 text-amber-200">ARCADE (4)</button>
+          <button onclick="filterLobby('casino')" id="tab-casino" class="lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] bg-black/60 border border-amber-500/40 text-amber-200">CASINO TABLES (2)</button>
+        </div>
+        <div class="text-xs font-hud text-amber-300/75 tracking-wider uppercase">Virtual Coins • Secure UID Profile</div>
+      </div>
+
+      <!-- 12 Realistic Game Cabinet Cards -->
+      <div id="lobby-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE GAME STAGE -->
+    <section id="view-game" class="hidden space-y-3">
+      <div id="game-stage" class="w-full"></div>
+
+      <!-- Shared Slot Bottom Control Panel -->
+      <div id="slot-control-bar" class="rounded-2xl lux-panel p-3 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <div>
+              <div class="text-[10px] font-hud uppercase tracking-widest text-amber-300/80 font-bold">Balance</div>
+              <div id="ctrl-balance" class="font-arcade text-sm sm:text-lg text-white">500</div>
+            </div>
+            <div class="border-l border-amber-500/30 pl-4">
+              <div class="text-[10px] font-hud uppercase tracking-widest text-emerald-400 font-bold">Last Win</div>
+              <div id="ctrl-win" class="font-arcade text-sm sm:text-lg text-amber-300">0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-black/65 border border-amber-500/50 rounded-xl p-1">
+            <button onclick="changeBet(-1)" class="w-8 h-8 rounded-lg bg-amber-950/90 hover:bg-amber-900 text-amber-200 font-black text-lg flex items-center justify-center">−</button>
+            <div class="px-2 text-center min-w-[68px]">
+              <div class="text-[9px] text-amber-300/80 font-bold uppercase">Bet</div>
+              <div id="ctrl-bet" class="font-arcade text-xs sm:text-sm text-white">10</div>
+            </div>
+            <button onclick="changeBet(1)" class="w-8 h-8 rounded-lg bg-amber-950/90 hover:bg-amber-900 text-amber-200 font-black text-lg flex items-center justify-center">+</button>
+            <button onclick="setMaxBet()" class="px-2.5 h-8 rounded-lg bg-gradient-to-b from-amber-500 to-amber-800 text-black font-arcade text-[10px] font-black">MAX</button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btn-turbo" onclick="toggleTurbo()" class="px-3 h-10 rounded-xl bg-black/65 border border-amber-500/45 text-amber-300 font-arcade text-[10px]">TURBO</button>
+            <button id="btn-auto" onclick="toggleAutoSpin()" class="px-3 h-10 rounded-xl bg-black/65 border border-amber-500/45 text-cyan-300 font-arcade text-[10px]">AUTO</button>
+            <button id="btn-spin" onclick="handleSpinClick()" class="btn-spin-lux w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-[#241300] font-arcade">
+              <span class="text-sm sm:text-base font-black leading-none">SPIN</span>
+              <span class="text-[8px] font-bold opacity-80">PLAY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-black/65 border border-amber-500/25 px-3 py-1.5 flex flex-wrap items-center justify-between text-[10px] text-amber-200/70 font-mono">
+        <span>AKKIJI01 VIP v4.0 • 40% WIN ENGINE • Virtual Entertainment Only</span>
+        <span id="ctrl-tx-id">TX-9001-000001</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. BULLETPROOF AUTH MODAL: LOGIN & REGISTER (UID + PASSWORD) -->
+  <div id="modal-auth" class="fixed inset-0 z-[90] flex items-center justify-center bg-black/92 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-2xl lux-panel p-6 relative overflow-hidden my-auto">
+      <div class="text-center mb-4">
+        <div class="font-royal font-black text-3xl text-gold-metal tracking-widest">AKKIJI01</div>
+        <div class="text-[11px] font-hud uppercase tracking-[0.25em] text-amber-300/80 mt-0.5">VIP Player Account Portal</div>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-2 mb-4 bg-black/60 p-1 rounded-xl border border-amber-500/30">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg font-arcade text-xs btn-gold">LOGIN</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg font-arcade text-xs text-amber-200">REGISTER (NEW)</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="text-amber-200 font-bold block mb-1">8-Digit UID or Display Name</label>
+          <input id="login-identifier" type="text" required placeholder="Enter UID or Display Name" class="w-full bg-black/75 border border-amber-500/50 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="text-amber-200 font-bold block mb-1">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" required minlength="4" placeholder="Enter password" class="w-full bg-black/75 border border-amber-500/50 rounded-xl px-3 py-2.5 pr-12 text-sm text-white focus:outline-none focus:border-amber-300" />
+            <button type="button" onclick="togglePassVis('login-password', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-300/80 hover:text-amber-200 text-xs font-bold px-1.5 py-1">SHOW</button>
+          </div>
+        </div>
+        <div id="login-error" class="hidden rounded-lg bg-rose-950/70 border border-rose-500/60 px-3 py-2 text-rose-300 font-semibold text-xs"></div>
+        <button type="submit" class="btn-gold w-full py-3 rounded-xl font-arcade text-sm tracking-wider">LOGIN TO CASINO</button>
+
+        <!-- Saved Accounts Quick Switcher -->
+        <div id="saved-accounts-wrap" class="hidden pt-2 border-t border-amber-500/25">
+          <div class="text-[10px] font-arcade text-amber-300/80 uppercase mb-1.5">Saved Accounts (Tap to Pre-Fill):</div>
+          <div id="saved-accounts-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 1-Click Quick Play -->
+        <div class="pt-2 border-t border-amber-500/25">
+          <button type="button" onclick="handleQuickPlay()" class="w-full py-2.5 rounded-xl bg-amber-950/60 border border-amber-400/60 text-amber-200 hover:bg-amber-900/60 font-arcade text-xs tracking-wider">
+            ⚡ 1-CLICK QUICK PLAY (AUTO UID + 500 COINS)
+          </button>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3 text-xs">
+        <div>
+          <label class="text-amber-200 font-bold block mb-1">Display Name</label>
+          <input id="reg-name" type="text" required minlength="2" maxlength="16" placeholder="e.g. AkkiKing" class="w-full bg-black/75 border border-amber-500/50 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="text-amber-200 font-bold block mb-1">Password (min 4 characters)</label>
+          <div class="relative">
+            <input id="reg-password" type="password" required minlength="4" placeholder="Create secure password" class="w-full bg-black/75 border border-amber-500/50 rounded-xl px-3 py-2.5 pr-12 text-sm text-white focus:outline-none focus:border-amber-300" />
+            <button type="button" onclick="togglePassVis('reg-password', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-300/80 hover:text-amber-200 text-xs font-bold px-1.5 py-1">SHOW</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-amber-200 font-bold block mb-1">Select Realistic VIP Emblem</label>
+          <div id="reg-avatar-grid" class="grid grid-cols-5 gap-2"></div>
+        </div>
+        <div class="rounded-xl bg-amber-950/40 border border-amber-500/40 p-2.5 text-center text-amber-200">
+          Unique 8-Digit UID generated instantly • Starting Balance: <strong class="text-amber-300">500 Coins</strong>
+        </div>
+        <div id="reg-error" class="hidden rounded-lg bg-rose-950/70 border border-rose-500/60 px-3 py-2 text-rose-300 font-semibold text-xs"></div>
+        <button type="submit" class="btn-emerald w-full py-3 rounded-xl font-arcade text-sm tracking-wider">CREATE ACCOUNT (+500 COINS)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. PLAYER PROFILE, CHANGE PASSWORD & LOGOUT MODAL -->
+  <div id="modal-profile" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="max-w-md w-full rounded-2xl lux-panel p-5 my-auto">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5 mb-4">
+        <h3 class="font-royal font-black text-xl text-gold-metal">VIP PLAYER PROFILE</h3>
+        <button onclick="closeModal('modal-profile')" class="text-amber-300 font-bold text-lg px-2">✕</button>
+      </div>
+      <div class="flex items-center gap-3 mb-4">
+        <div id="prof-avatar-svg" class="w-16 h-16 rounded-xl border-2 border-amber-400 bg-black flex items-center justify-center shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <div id="prof-name" class="font-royal font-black text-lg text-white truncate">Player</div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="font-mono text-xs text-amber-300">UID: <strong id="prof-uid">00000000</strong></span>
+            <button onclick="copyUid()" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-[10px] font-bold text-amber-200">COPY</button>
+          </div>
+          <div class="mt-1.5 w-full bg-black/70 rounded-full h-2 border border-amber-500/40 overflow-hidden">
+            <div id="prof-xp-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300" style="width:20%"></div>
+          </div>
+          <div class="text-[10px] text-amber-200/75 mt-0.5">VIP Level <span id="prof-level">1</span> • Global Rank <strong id="prof-rank" class="text-amber-300">#--</strong></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+        <div class="bg-black/60 border border-amber-500/30 rounded-xl p-2.5">
+          <div class="text-amber-300/70 text-[10px] uppercase">Current Coins</div>
+          <div id="prof-coins" class="font-arcade text-sm text-amber-300">500</div>
+        </div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-xl p-2.5">
+          <div class="text-amber-300/70 text-[10px] uppercase">Best Single Win</div>
+          <div id="prof-bigwin" class="font-arcade text-sm text-emerald-400">0</div>
+        </div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-xl p-2.5">
+          <div class="text-amber-300/70 text-[10px] uppercase">Total Spins</div>
+          <div id="prof-spins" class="font-arcade text-sm text-white">0</div>
+        </div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-xl p-2.5">
+          <div class="text-amber-300/70 text-[10px] uppercase">Total Wins</div>
+          <div id="prof-wins" class="font-arcade text-sm text-white">0</div>
+        </div>
+      </div>
+
+      <!-- Change Password Box -->
+      <div class="mb-4 p-3 rounded-xl bg-black/55 border border-amber-500/30 space-y-2">
+        <div class="text-[10px] font-arcade text-amber-300 uppercase">Change Password</div>
+        <div class="flex gap-2">
+          <input id="prof-new-pass" type="password" minlength="4" placeholder="New password (min 4 chars)" class="flex-1 bg-black/75 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-300" />
+          <button onclick="handleChangePassword()" class="btn-gold px-3 py-1.5 rounded-lg font-arcade text-[10px]">UPDATE</button>
+        </div>
+      </div>
+
+      <button onclick="handleLogout()" class="btn-crimson w-full py-2.5 rounded-xl font-arcade text-xs tracking-wider">LOGOUT ACCOUNT</button>
+    </div>
+  </div>
+
+  <!-- 7. SHANDAAR LUXURY LIVE HALL OF FAME LEADERBOARD MODAL -->
+  <div id="modal-leaderboard" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-md p-2 sm:p-4">
+    <div class="max-w-2xl w-full max-h-[92vh] flex flex-col rounded-2xl lux-panel overflow-hidden">
+      <!-- Header -->
+      <div class="p-4 border-b border-amber-500/40 bg-gradient-to-r from-[#1f1202] via-[#362005] to-[#1f1202] flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-arcade text-amber-300 tracking-[0.25em] uppercase">AKKIJI01 Global Hall of Fame</div>
+          <h3 class="font-royal font-black text-xl sm:text-2xl text-gold-metal">ROYAL VIP LEADERBOARD</h3>
+        </div>
+        <button onclick="closeModal('modal-leaderboard')" class="text-amber-300 font-bold text-xl px-2">✕</button>
+      </div>
+
+      <!-- 3 Interactive Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-2.5 bg-black/60 border-b border-amber-500/25">
+        <button id="lb-tab-coins" onclick="switchLbTab('coins')" class="py-2 rounded-xl font-arcade text-[10px] sm:text-xs btn-gold">TOP COINS</button>
+        <button id="lb-tab-bigwin" onclick="switchLbTab('bigwin')" class="py-2 rounded-xl font-arcade text-[10px] sm:text-xs bg-black/70 border border-amber-500/35 text-amber-200">BIGGEST WINS</button>
+        <button id="lb-tab-vip" onclick="switchLbTab('vip')" class="py-2 rounded-xl font-arcade text-[10px] sm:text-xs bg-black/70 border border-amber-500/35 text-amber-200">VIP LEGENDS</button>
+      </div>
+
+      <!-- Scrollable Podium + List -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
+        <!-- Top 3 Royal Podium -->
+        <div id="lb-podium" class="grid grid-cols-3 gap-2 sm:gap-3 items-end pt-3"></div>
+
+        <!-- Ranked List (#4+) -->
+        <div id="lb-rows" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Sticky YOUR POSITION Bar -->
+      <div id="lb-your-pos" class="p-3 bg-gradient-to-r from-[#241600] via-[#382200] to-[#241600] border-t-2 border-amber-400/75 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Compact Player Inspector Modal (from Leaderboard click) -->
+  <div id="modal-inspector" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="max-w-xs w-full rounded-2xl lux-panel p-5 text-center relative">
+      <button onclick="closeModal('modal-inspector')" class="absolute top-3 right-3 text-amber-300 font-bold">✕</button>
+      <div id="insp-avatar" class="w-16 h-16 mx-auto rounded-xl border-2 border-amber-400 bg-black overflow-hidden mb-2"></div>
+      <div id="insp-name" class="font-royal font-black text-lg text-gold-metal">Player</div>
+      <div id="insp-uid" class="font-mono text-xs text-amber-300/85 mb-3">UID: 00000000</div>
+      <div class="grid grid-cols-2 gap-2 text-xs text-left">
+        <div class="bg-black/60 border border-amber-500/30 rounded-lg p-2"><div class="text-[9px] text-amber-300/70">VIP TIER</div><div id="insp-vip" class="font-arcade text-amber-200">VIP 1</div></div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-lg p-2"><div class="text-[9px] text-amber-300/70">COINS</div><div id="insp-coins" class="font-arcade text-amber-300">0</div></div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-lg p-2"><div class="text-[9px] text-amber-300/70">TOTAL SPINS</div><div id="insp-spins" class="font-arcade text-white">0</div></div>
+        <div class="bg-black/60 border border-amber-500/30 rounded-lg p-2"><div class="text-[9px] text-amber-300/70">HIGHEST WIN</div><div id="insp-bigwin" class="font-arcade text-emerald-400">0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. "+ ADD COIN" COIN VAULT MODAL -->
+  <div id="modal-addcoin" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="max-w-md w-full rounded-2xl lux-panel p-5">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-2.5 mb-3">
+        <h3 class="font-royal font-black text-xl text-gold-metal">ROYAL COIN VAULT</h3>
+        <button onclick="closeModal('modal-addcoin')" class="text-amber-300 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <div id="emergency-refill-box" class="hidden mb-3 p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/60 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-emerald-300">Emergency Refill</div>
+          <div class="text-[10px] text-emerald-100/80">Balance below 100 Coins</div>
+        </div>
+        <button onclick="grantCoins(200, 'Emergency Refill')" class="btn-emerald px-3 py-1.5 rounded-lg font-arcade text-[10px]">+200 FREE</button>
+      </div>
+
+      <button onclick="closeModal('modal-addcoin'); openGame('wheel');" class="w-full mb-3 p-3 rounded-xl bg-gradient-to-r from-amber-900/50 to-amber-700/30 border border-amber-400/70 flex items-center justify-between hover:brightness-110">
+        <div class="text-left">
+          <div class="font-arcade text-xs text-amber-300">DAILY BONUS &amp; ROYAL WHEEL</div>
+          <div class="text-[10px] text-amber-100/75">Spin the illuminated casino wheel for free bonus coins</div>
+        </div>
+        <span class="font-arcade text-xs text-amber-200">SPIN ▶</span>
+      </button>
+
+      <div class="text-[11px] font-bold text-amber-200 uppercase mb-2">Instant Free Demo Coin Packs</div>
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button onclick="grantCoins(1000, 'Starter Pack')" class="p-2.5 rounded-xl bg-black/65 border border-amber-500/50 hover:border-amber-300 text-center">
+          <div class="font-arcade text-sm text-amber-300">+1,000</div>
+          <div class="text-[10px] text-emerald-400 font-bold">INSTANT CLAIM</div>
+        </button>
+        <button onclick="grantCoins(5000, 'Silver Pack')" class="p-2.5 rounded-xl bg-black/65 border border-amber-500/50 hover:border-amber-300 text-center">
+          <div class="font-arcade text-sm text-amber-300">+5,000</div>
+          <div class="text-[10px] text-emerald-400 font-bold">INSTANT CLAIM</div>
+        </button>
+        <button onclick="grantCoins(25000, 'Gold Pack')" class="p-2.5 rounded-xl bg-black/65 border border-amber-500/50 hover:border-amber-300 text-center">
+          <div class="font-arcade text-sm text-amber-300">+25,000</div>
+          <div class="text-[10px] text-emerald-400 font-bold">INSTANT CLAIM</div>
+        </button>
+        <button onclick="grantCoins(100000, 'VIP Diamond Pack')" class="p-2.5 rounded-xl bg-black/65 border border-amber-400 hover:brightness-110 text-center">
+          <div class="font-arcade text-sm text-gold-metal">+100,000</div>
+          <div class="text-[10px] text-amber-300 font-bold">VIP INSTANT</div>
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="promo-code-input" type="text" placeholder="Promo Code (AKKI500 / VIP2026)" class="flex-1 bg-black/75 border border-amber-500/50 rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-amber-300" />
+        <button onclick="redeemPromoCode()" class="btn-gold px-4 py-2 rounded-xl font-arcade text-xs">REDEEM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. TASKS & SHANDAAR INAAM MODAL (9,694,829,106 COINS) -->
+  <div id="modal-tasks" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4">
+    <div class="max-w-xl w-full max-h-[90vh] flex flex-col rounded-2xl lux-panel overflow-hidden">
+      <div class="p-4 border-b border-amber-500/35 flex items-center justify-between bg-black/40">
+        <h3 class="font-royal font-black text-lg sm:text-xl text-gold-metal">MISSIONS &amp; SHANDAAR INAAM</h3>
+        <button onclick="closeModal('modal-tasks')" class="text-amber-300 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-4 bg-gradient-to-r from-[#2b1500] via-[#402200] to-[#2b1500] border-b border-amber-400/50">
+        <div class="text-[10px] font-arcade text-amber-300 tracking-widest uppercase">Ultimate Grand Milestone</div>
+        <div class="font-royal font-black text-sm sm:text-base text-gold-metal mt-0.5">
+          GRAND TARGET: 9,694,829,106 COINS COLLECT KAREIN — SHANDAAR INAAM UNLOCK HOGA!
+        </div>
+        <div class="mt-2 w-full bg-black/80 rounded-full h-3 border border-amber-400/70 overflow-hidden">
+          <div id="milestone-progress-bar" class="h-full bg-gradient-to-r from-amber-600 via-yellow-400 to-emerald-400 transition-all duration-500" style="width: 1%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-mono text-amber-200 mt-1">
+          <span>Collected: <strong id="milestone-current" class="text-amber-300">500</strong></span>
+          <span>Target: <strong class="text-white">9,694,829,106</strong></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-3 bg-black/40 border-b border-amber-500/20">
+        <button id="tasks-tab-daily" onclick="switchTasksTab('daily')" class="py-2 rounded-xl font-arcade text-xs btn-gold">DAILY &amp; PLAY TASKS</button>
+        <button id="tasks-tab-mega" onclick="switchTasksTab('mega')" class="py-2 rounded-xl font-arcade text-xs bg-black/60 border border-amber-500/40 text-amber-200">SHANDAAR INAAM TIERS</button>
+      </div>
+
+      <div id="tasks-content" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast (supports optional 1-click Copy UID button) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] hidden items-center gap-3 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 text-black font-bold text-xs sm:text-sm shadow-[0_0_24px_rgba(230,180,34,0.85)]"></div>
+
+  <!-- 10. CINEMATIC REALISTIC BIG WIN / JACKPOT CUTSCENE -->
+  <div id="cinematic-win-overlay" onclick="dismissCinematicWin()" class="fixed inset-0 z-[100] hidden items-center justify-center overflow-hidden bg-black/92 cursor-pointer">
+    <canvas id="win-fx-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <div id="win-flash" class="absolute inset-0 bg-amber-100 pointer-events-none opacity-0"></div>
+    <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 w-full max-w-2xl pointer-events-none">
+      <div id="win-tier-sub" class="px-4 py-1 rounded-full bg-amber-500/20 border border-amber-300 text-amber-200 font-arcade text-xs tracking-[0.22em] mb-2">
+        AKKI ROYAL POWER UNLEASHED
+      </div>
+      <div id="win-champion-art" class="w-64 h-56 sm:w-80 sm:h-64 flex items-center justify-center champion-anim"></div>
+      <div id="win-tier-title" class="font-royal font-black text-4xl sm:text-6xl text-gold-metal tracking-wider -mt-2">MEGA WIN</div>
+      <div class="mt-2 px-7 py-2.5 rounded-2xl bg-black/80 border-2 border-amber-400 shadow-[0_0_36px_rgba(230,180,34,0.65)]">
+        <div id="win-tier-amount" class="font-arcade text-3xl sm:text-5xl text-amber-300">0</div>
+      </div>
+      <div class="mt-4 text-xs text-amber-200/75 font-hud tracking-[0.2em] uppercase animate-pulse">Tap anywhere to collect</div>
+    </div>
+  </div>
+
+  <!-- ==================== CORE ENGINE SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. REALISTIC NON-CARTOON SVG ARTWORK LIBRARY
+       ========================================================================= */
+    const ART = {
+      ruby: () => `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(225,29,72,0.7)]"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff8da1"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#6b0019"/></linearGradient></defs><polygon points="32,4 56,22 46,58 18,58 8,22" fill="url(#rb1)" stroke="#ffb3c1" stroke-width="1.5"/><polygon points="32,12 46,24 39,48 25,48 18,24" fill="#ff4d6d" opacity="0.7"/><polygon points="32,4 46,24 32,12" fill="#ffffff" opacity="0.55"/></svg>`,
+      sapphire: () => `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(37,99,235,0.7)]"><defs><linearGradient id="sp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="45%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><polygon points="32,4 54,18 54,46 32,60 10,46 10,18" fill="url(#sp1)" stroke="#bfdbfe" stroke-width="1.5"/><polygon points="32,14 44,22 44,42 32,50 20,42 20,22" fill="#3b82f6" opacity="0.7"/><polygon points="32,4 44,22 32,14" fill="#ffffff" opacity="0.6"/></svg>`,
+      emerald: () => `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(16,185,129,0.7)]"><defs><linearGradient id="em1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="45%" stop-color="#059669"/><stop offset="100%" stop-color="#022c22"/></linearGradient></defs><polygon points="18,6 46,6 56,18 56,46 46,58 18,58 8,46 8,18" fill="url(#em1)" stroke="#a7f3d0" stroke-width="1.5"/><rect x="18" y="16" width="28" height="32" rx="3" fill="#10b981" opacity="0.65"/><polygon points="18,6 46,6 38,16 26,16" fill="#ffffff" opacity="0.5"/></svg>`,
+      diamond: () => `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_12px_rgba(255,255,255,0.7)]"><defs><linearGradient id="dm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><polygon points="16,10 48,10 60,26 32,58 4,26" fill="url(#dm1)" stroke="#ffffff" stroke-width="1.5"/><polygon points="16,10 32,26 48,10" fill="#ffffff" opacity="0.8"/><polygon points="32,26 60,26 32,58" fill="#0284c7" opacity="0.35"/></svg>`,
+      crown: () => `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(230,180,34,0.8)]"><defs><linearGradient id="cr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6b7"/><stop offset="55%" stop-color="#e6b422"/><stop offset="100%" stop-color="#7a4c00"/></linearGradient></defs><path d="M8 46 L12 18 L24 30 L32 12 L40 30 L52 18 L56 46 Z" fill="url(#cr1)" stroke="#fff6cc" stroke-width="1.5"/><rect x="10" y="46" width="44" height="8" rx="2" fill="url(#cr1)" stroke="#fff6cc" stroke-width="1.2"/><circle cx="32" cy="12" r="3" fill="#ff4d6d"/></svg>`,
+      garuda: () => `<svg viewBox="0 0 260 200" class="w-full h-full drop-shadow-[0_0_22px_rgba(230,180,34,0.55)]"><defs><linearGradient id="gdM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8cc"/><stop offset="45%" stop-color="#e6b422"/><stop offset="100%" stop-color="#6e4200"/></linearGradient></defs><path d="M122 108 C82 86, 44 42, 10 20 C26 56, 36 72, 60 88 C32 82, 18 88, 14 98 C46 108, 72 116, 104 128 Z" fill="url(#gdM)" stroke="#fff2b2" stroke-width="1.5"/><path d="M138 108 C178 86, 216 42, 250 20 C234 56, 224 72, 200 88 C228 82, 242 88, 246 98 C214 108, 188 116, 156 128 Z" fill="url(#gdM)" stroke="#fff2b2" stroke-width="1.5"/><polygon points="130,18 144,54 116,54" fill="url(#gdM)" stroke="#fff6cc" stroke-width="1.5"/><circle cx="130" cy="76" r="22" fill="url(#gdM)" stroke="#fff6cc" stroke-width="1.5"/><polygon points="118,72 127,75 119,79" fill="#00f2ff"/><polygon points="142,72 133,75 141,79" fill="#00f2ff"/><polygon points="124,82 136,82 130,96" fill="#b86b00" stroke="#fff2b2" stroke-width="1.2"/><path d="M104 102 L156 102 L146 164 L114 164 Z" fill="url(#gdM)" stroke="#fff6cc" stroke-width="1.5"/><polygon points="130,114 140,126 130,138 120,126" fill="#00e5ff" stroke="#ffffff" stroke-width="1.2"/></svg>`,
+      champion: () => `<svg viewBox="0 0 340 240" class="w-full h-full drop-shadow-[0_0_32px_rgba(230,180,34,0.85)]"><defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#ffd700"/><stop offset="80%" stop-color="#a86400"/><stop offset="100%" stop-color="#3d2000"/></linearGradient></defs><path d="M160 132 C108 94, 48 38, 6 14 C28 60, 44 82, 78 102 C38 96, 18 106, 14 122 C58 134, 92 142, 134 156 Z" fill="url(#chG)" stroke="#fff6cc" stroke-width="2"/><path d="M180 132 C232 94, 292 38, 334 14 C312 60, 296 82, 262 102 C302 96, 322 106, 326 122 C282 134, 248 142, 206 156 Z" fill="url(#chG)" stroke="#fff6cc" stroke-width="2"/><polygon points="170,22 188,58 152,58" fill="url(#chG)" stroke="#fff6cc" stroke-width="1.8"/><path d="M148 64 L192 64 L186 106 L170 118 L154 106 Z" fill="#181224" stroke="#ffd700" stroke-width="2"/><polygon points="156,82 167,86 158,90" fill="#00f2ff"/><polygon points="184,82 173,86 182,90" fill="#00f2ff"/><path d="M132 122 L208 122 L220 218 L120 218 Z" fill="url(#chG)" stroke="#fff6cc" stroke-width="2"/><polygon points="170,136 186,158 170,180 154,158" fill="#0a0814" stroke="#00f2ff" stroke-width="2"/><text x="170" y="164" text-anchor="middle" fill="#ffd700" font-family="Cinzel" font-weight="900" font-size="16">A</text></svg>`,
+      avatars: [
+        { id: 'crown', label: 'Sovereign', svg: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" fill="#140c1f"/><path d="M8 34 L12 16 L20 24 L24 12 L28 24 L36 16 L40 34 Z" fill="#e6b422" stroke="#fff2b2" stroke-width="1.5"/></svg>` },
+        { id: 'garuda', label: 'Garuda', svg: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" fill="#1f1006"/><polygon points="24,8 38,24 24,40 10,24" fill="#d49b1a" stroke="#fff2b2" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="#00e5ff"/></svg>` },
+        { id: 'diamond', label: 'Diamond', svg: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" fill="#07182b"/><polygon points="14,12 34,12 42,22 24,40 6,22" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/></svg>` },
+        { id: 'spade', label: 'High Roller', svg: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" fill="#1c060e"/><path d="M24 8 C14 20, 10 24, 14 31 C17 35, 22 33, 24 30 C26 33, 31 35, 34 31 C38 24, 34 20, 24 8 Z" fill="#e6b422" stroke="#fff2b2" stroke-width="1.3"/><rect x="22" y="30" width="4" height="10" fill="#e6b422"/></svg>` },
+        { id: 'shield', label: 'Emperor', svg: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" fill="#0a1c14"/><path d="M24 6 L38 12 L36 28 C35 35, 24 42, 24 42 C24 42, 13 35, 12 28 L10 12 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-family="Cinzel" font-weight="900" font-size="14">A</text></svg>` }
+      ]
+    };
+    const getAvatarSvg = (id) => (ART.avatars.find(a => a.id === id) || ART.avatars[0]).svg;
+
+    /* =========================================================================
+       2. CONSTANTS, SAFE DUAL-LAYER STORAGE & STATE
+       ========================================================================= */
+    const BASE_WIN_CHANCE = 0.40;
+    const BET_STEPS = [5, 10, 20, 50, 100, 250, 500];
+    const GRAND_TARGET_COINS = 9694829106;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'akkiji01-luxury-v4';
+
+    const STORE_KEYS = { ACCOUNTS: 'akkiji01_accounts_v4', SESSION: 'akkiji01_session_uid_v4' };
+    const memFallback = {};
+    const SafeStore = {
+      get(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memFallback[k] || null; }
+      },
+      set(k, v) {
+        memFallback[k] = v;
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      },
+      remove(k) {
+        delete memFallback[k];
+        try { window.localStorage.removeItem(k); } catch (e) {}
+      }
+    };
+
+    let db = null, fbUser = null;
+    let cloudPlayersMap = {};
+    let player = null;
+    let regSelectedAvatar = 'crown';
+    let activeGame = null;
+    let betIndex = 1;
+    let currentBet = BET_STEPS[betIndex];
+    let isSpinning = false, turboMode = false, autoSpin = false, autoTimer = null;
+    let sfxEnabled = true, voiceEnabled = true;
+    let activeCleanupFn = null;
+    let lbTab = 'coins', tasksTab = 'daily';
+    let txCounter = 1;
+
+    const fmt = (n) => Math.floor(Number(n) || 0).toLocaleString('en-US');
+
+    /* =========================================================================
+       3. REALISTIC GLOBAL VIP COMPETITORS FOR LIVE HALL OF FAME
+       ========================================================================= */
+    const GLOBAL_VIPS = [
+      { uid: '88492011', name: 'Maharaja_Vikram', avatar: 'crown', coins: 2485000, bigWin: 420000, totalSpins: 1840, totalWins: 742, level: 24 },
+      { uid: '73910482', name: 'Aarav_VIP', avatar: 'garuda', coins: 1620400, bigWin: 315000, totalSpins: 1290, totalWins: 518, level: 19 },
+      { uid: '55102938', name: 'Karan_Emperor', avatar: 'shield', coins: 985200, bigWin: 195000, totalSpins: 940, totalWins: 388, level: 15 },
+      { uid: '48291044', name: 'Rohan_Gold777', avatar: 'diamond', coins: 642800, bigWin: 148000, totalSpins: 720, totalWins: 295, level: 12 },
+      { uid: '61948273', name: 'Dev_Royale', avatar: 'spade', coins: 418500, bigWin: 96000, totalSpins: 530, totalWins: 214, level: 9 },
+      { uid: '39104822', name: 'Kabir_Slots', avatar: 'garuda', coins: 235000, bigWin: 64000, totalSpins: 410, totalWins: 168, level: 7 },
+      { uid: '92847165', name: 'Siddharth_X', avatar: 'diamond', coins: 112400, bigWin: 42000, totalSpins: 280, totalWins: 112, level: 5 },
+      { uid: '20491837', name: 'Arjun_Ace', avatar: 'spade', coins: 54200, bigWin: 21000, totalSpins: 195, totalWins: 79, level: 4 },
+      { uid: '17482930', name: 'Nikhil_Pro', avatar: 'shield', coins: 18900, bigWin: 9500, totalSpins: 110, totalWins: 44, level: 3 },
+      { uid: '64829103', name: 'Yash_Lucky', avatar: 'crown', coins: 4200, bigWin: 2800, totalSpins: 52, totalWins: 21, level: 2 },
+      { uid: '51928374', name: 'Ritik_07', avatar: 'garuda', coins: 1150, bigWin: 850, totalSpins: 24, totalWins: 10, level: 1 }
+    ];
+
+    /* =========================================================================
+       4. WEB AUDIO SFX (INCLUDING AIR ENTRY WHOOSH) & TIERED WINNING VOCALS
+       ========================================================================= */
+    const SFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!sfxEnabled) return null;
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function tone(freq, type, dur, vol = 0.12, endFreq = null) {
+        const c = getCtx(); if (!c) return;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, c.currentTime);
+        if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, c.currentTime + dur);
+        g.gain.setValueAtTime(vol, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + dur);
+      }
+      return {
+        click: () => tone(520, 'triangle', 0.06, 0.08, 300),
+        spinTick: () => tone(260 + Math.random() * 140, 'sine', 0.04, 0.05),
+        reelStop: () => tone(135, 'triangle', 0.09, 0.14, 72),
+        wheelTick: () => tone(780, 'triangle', 0.03, 0.07, 420),
+        coin: () => tone(1400, 'sine', 0.09, 0.09, 1950),
+        multDing: () => { tone(880, 'sine', 0.14, 0.13, 1320); setTimeout(() => tone(1320, 'triangle', 0.2, 0.12, 1760), 70); },
+        fanfare: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 'triangle', 0.18, 0.12), i * 75)),
+        airWhoosh: () => {
+          const c = getCtx(); if (!c) return;
+          const dur = 0.72;
+          const buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.75;
+          const src = c.createBufferSource(); src.buffer = buf;
+          const filter = c.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 1.6;
+          filter.frequency.setValueAtTime(140, c.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(1650, c.currentTime + dur * 0.45);
+          filter.frequency.exponentialRampToValueAtTime(220, c.currentTime + dur);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.001, c.currentTime);
+          g.gain.linearRampToValueAtTime(0.28, c.currentTime + dur * 0.35);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+          src.connect(filter); filter.connect(g); g.connect(c.destination);
+          src.start(); src.stop(c.currentTime + dur);
+        },
+        bigWinBoom: () => {
+          tone(95, 'sine', 0.55, 0.28, 32);
+          [440, 554, 659].forEach((f, i) => setTimeout(() => tone(f, 'triangle', 0.25, 0.14), i * 80));
+        },
+        megaWinSurge: () => {
+          tone(110, 'sawtooth', 0.65, 0.22, 40);
+          tone(220, 'sine', 0.7, 0.16, 1320);
+          for (let i = 0; i < 6; i++) setTimeout(() => tone(950 + Math.random() * 1400, 'triangle', 0.05, 0.08, 300), 80 + i * 85);
+        },
+        ultraBrassHit: () => {
+          tone(80, 'sawtooth', 0.9, 0.26, 28);
+          [261, 329, 392, 523, 659].forEach((f, i) => setTimeout(() => tone(f, 'sawtooth', 0.55, 0.11), i * 65));
+          for (let i = 0; i < 8; i++) setTimeout(() => tone(1200 + Math.random() * 1400, 'sine', 0.06, 0.07, 2200), 120 + i * 90);
+        }
+      };
+    })();
+
+    const VOICE = (() => {
+      function say(txt, pitch = 1.05, rate = 1.05) {
+        if (!voiceEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt);
+          u.pitch = pitch; u.rate = rate; u.volume = 1.0;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      return {
+        normal: () => say("WIN!", 1.15, 1.1),
+        big: () => say("BIG WIN!", 1.04, 0.98),
+        mega: () => say("MEGA WIN!", 0.98, 0.95),
+        ultra: () => say("ULTRA MEGA WIN!", 0.92, 0.92),
+        cue: (t) => say(t, 1.06, 1.05)
+      };
+    })();
+
+    /* =========================================================================
+       5. BULLETPROOF DUAL-LAYER AUTH & PROFILE MANAGER (ZERO HANGS)
+       ========================================================================= */
+    function loadAllAccounts() {
+      try {
+        const raw = SafeStore.get(STORE_KEYS.ACCOUNTS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveAllAccounts(map) {
+      try { SafeStore.set(STORE_KEYS.ACCOUNTS, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function generateUniqueUid(existingMap) {
+      let uid;
+      do { uid = String(Math.floor(10000000 + Math.random() * 90000000)); } while (existingMap[uid]);
+      return uid;
+    }
+
+    function persistCurrentPlayer() {
+      if (!player) return;
+      player.level = Math.max(1, Math.floor((player.totalSpins || 0) / 15) + 1);
+      const all = loadAllAccounts();
+      all[player.uid] = player;
+      saveAllAccounts(all);
+      SafeStore.set(STORE_KEYS.SESSION, player.uid);
+
+      // Optional non-blocking background Firebase sync
+      if (db && fbUser) {
+        try {
+          const publicProfile = {
+            uid: player.uid, name: player.name, avatar: player.avatar,
+            coins: player.coins, bigWin: player.bigWin || 0,
+            totalSpins: player.totalSpins || 0, totalWins: player.totalWins || 0,
+            level: player.level
+          };
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard_profiles', player.uid), publicProfile, { merge: true }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    async function initOptionalFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = JSON.parse(__firebase_config);
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          fbUser = cred.user;
+        }
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard_profiles'), (snap) => {
+          snap.forEach(d => { const v = d.data(); if (v && v.uid) cloudPlayersMap[v.uid] = v; });
+          updateRankPill();
+        }, () => {});
+      } catch (e) {}
+    }
+
+    function renderSavedAccountChips() {
+      const all = loadAllAccounts();
+      const list = Object.values(all);
+      const wrap = document.getElementById('saved-accounts-wrap');
+      const box = document.getElementById('saved-accounts-chips');
+      if (!list.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      box.innerHTML = list.map(acc => `
+        <button type="button" onclick="prefillLogin('${acc.uid}')" class="px-2.5 py-1 rounded-lg bg-black/70 border border-amber-500/45 hover:border-amber-300 text-[11px] text-amber-100 flex items-center gap-1.5">
+          <span class="font-bold text-amber-300">${acc.name}</span>
+          <span class="font-mono text-[10px] text-amber-200/70">${acc.uid}</span>
+        </button>`).join('');
+    }
+
+    function prefillLogin(uid) {
+      SFX.click();
+      document.getElementById('login-identifier').value = uid;
+      document.getElementById('login-password').focus();
+    }
+
+    function togglePassVis(inputId, btn) {
+      const el = document.getElementById(inputId);
+      if (el.type === 'password') { el.type = 'text'; btn.textContent = 'HIDE'; }
+      else { el.type = 'password'; btn.textContent = 'SHOW'; }
+    }
+
+    function switchAuthTab(tab) {
+      SFX.click();
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin ? 'py-2 rounded-lg font-arcade text-xs btn-gold' : 'py-2 rounded-lg font-arcade text-xs text-amber-200';
+      document.getElementById('auth-tab-register').className = !isLogin ? 'py-2 rounded-lg font-arcade text-xs btn-gold' : 'py-2 rounded-lg font-arcade text-xs text-amber-200';
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+      if (isLogin) renderSavedAccountChips();
+    }
+
+    function renderRegAvatars() {
+      document.getElementById('reg-avatar-grid').innerHTML = ART.avatars.map(a => `
+        <button type="button" onclick="selectRegAvatar('${a.id}')" class="p-1 rounded-xl border-2 ${regSelectedAvatar === a.id ? 'border-amber-300 bg-amber-500/20' : 'border-amber-500/30 bg-black/60'}">
+          <div class="w-full aspect-square rounded-lg overflow-hidden">${a.svg}</div>
+        </button>`).join('');
+    }
+    function selectRegAvatar(id) { SFX.click(); regSelectedAvatar = id; renderRegAvatars(); }
+
+    function createAccountAndLogin(name, password, avatarId) {
+      const all = loadAllAccounts();
+      const uid = generateUniqueUid(all);
+      const newAcc = {
+        uid, name: name.trim(), password, avatar: avatarId || 'crown',
+        coins: 500, totalCoinsEarned: 500, bigWin: 0, totalSpins: 0, totalWins: 0,
+        garudaSpins: 0, arcadePlays: 0, gamesPlayed: [], level: 1,
+        waWished: false, claimedTasks: [], claimedTiers: [], redeemedPromos: [], loopClaimedCount: 0,
+        createdAt: new Date().toLocaleDateString()
+      };
+      all[uid] = newAcc;
+      saveAllAccounts(all);
+      player = newAcc;
+      persistCurrentPlayer();
+      document.getElementById('modal-auth').classList.add('hidden');
+      updateHUD();
+      SFX.fanfare();
+      showToast(`Account Created! Your UID: ${uid}`, uid);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const pass = document.getElementById('reg-password').value;
+      const err = document.getElementById('reg-error');
+      err.classList.add('hidden');
+      if (name.length < 2) { err.textContent = 'Display Name must be at least 2 characters.'; err.classList.remove('hidden'); return; }
+      if (pass.length < 4) { err.textContent = 'Password must be at least 4 characters.'; err.classList.remove('hidden'); return; }
+      const all = loadAllAccounts();
+      const dup = Object.values(all).find(a => a.name.toLowerCase() === name.toLowerCase());
+      if (dup) { err.textContent = `Name "${name}" already exists. Please Login with UID ${dup.uid} or choose another name.`; err.classList.remove('hidden'); return; }
+      createAccountAndLogin(name, pass, regSelectedAvatar);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const ident = document.getElementById('login-identifier').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const err = document.getElementById('login-error');
+      err.classList.add('hidden');
+      const all = loadAllAccounts();
+      let found = all[ident] || Object.values(all).find(a => a.name.toLowerCase() === ident.toLowerCase());
+      if (!found) {
+        err.textContent = 'Account not found. Check your 8-digit UID / Name or create a New Account.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (found.password !== pass) {
+        err.textContent = 'Incorrect password. Please try again.';
+        err.classList.remove('hidden');
+        return;
+      }
+      player = found;
+      persistCurrentPlayer();
+      document.getElementById('modal-auth').classList.add('hidden');
+      updateHUD();
+      SFX.fanfare();
+      showToast(`Welcome back, ${player.name}!`);
+    }
+
+    function handleQuickPlay() {
+      SFX.click();
+      const num = Math.floor(100 + Math.random() * 900);
+      createAccountAndLogin(`AkkiVIP_${num}`, '1234', ART.avatars[Math.floor(Math.random() * ART.avatars.length)].id);
+    }
+
+    function handleChangePassword() {
+      if (!player) return;
+      const np = document.getElementById('prof-new-pass').value;
+      if (!np || np.length < 4) { showToast('Password must be at least 4 characters.'); return; }
+      player.password = np;
+      persistCurrentPlayer();
+      document.getElementById('prof-new-pass').value = '';
+      SFX.coin();
+      showToast('Password Updated Successfully!');
+    }
+
+    function handleLogout() {
+      SFX.click();
+      persistCurrentPlayer();
+      SafeStore.remove(STORE_KEYS.SESSION);
+      player = null;
+      closeModal('modal-profile');
+      goToLobby();
+      renderSavedAccountChips();
+      switchAuthTab('login');
+      document.getElementById('login-password').value = '';
+      document.getElementById('modal-auth').classList.remove('hidden');
+      showToast('Logged out safely. Your coins are saved!');
+    }
+
+    /* =========================================================================
+       6. SHANDAAR LUXURY LIVE LEADERBOARD SYSTEM
+       ========================================================================= */
+    function getMergedLeaderboard(sortBy = 'coins') {
+      const map = {};
+      GLOBAL_VIPS.forEach(v => { map[v.uid] = { ...v }; });
+      Object.values(cloudPlayersMap).forEach(c => { map[c.uid] = { ...c }; });
+      const localAll = loadAllAccounts();
+      Object.values(localAll).forEach(a => {
+        map[a.uid] = {
+          uid: a.uid, name: a.name, avatar: a.avatar || 'crown',
+          coins: a.coins || 0, bigWin: a.bigWin || 0,
+          totalSpins: a.totalSpins || 0, totalWins: a.totalWins || 0,
+          level: a.level || 1
+        };
+      });
+      if (player) {
+        map[player.uid] = {
+          uid: player.uid, name: player.name, avatar: player.avatar || 'crown',
+          coins: player.coins || 0, bigWin: player.bigWin || 0,
+          totalSpins: player.totalSpins || 0, totalWins: player.totalWins || 0,
+          level: player.level || 1, isMe: true
+        };
+      }
+      const arr = Object.values(map);
+      if (sortBy === 'bigwin') arr.sort((a, b) => (b.bigWin || 0) - (a.bigWin || 0));
+      else if (sortBy === 'vip') arr.sort((a, b) => (b.level || 1) - (a.level || 1) || (b.coins || 0) - (a.coins || 0));
+      else arr.sort((a, b) => (b.coins || 0) - (a.coins || 0));
+      return arr;
+    }
+
+    function updateRankPill() {
+      if (!player) return;
+      const list = getMergedLeaderboard('coins');
+      const idx = list.findIndex(x => x.uid === player.uid);
+      const rank = idx >= 0 ? idx + 1 : '--';
+      document.getElementById('hud-rank-pill').textContent = `#${rank}`;
+      const pr = document.getElementById('prof-rank');
+      if (pr) pr.textContent = `#${rank}`;
+    }
+
+    function openLeaderboardModal() {
+      SFX.click();
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      document.getElementById('modal-leaderboard').classList.add('flex');
+      renderLeaderboard();
+    }
+
+    function switchLbTab(tab) {
+      SFX.click();
+      lbTab = tab;
+      ['coins', 'bigwin', 'vip'].forEach(t => {
+        const el = document.getElementById('lb-tab-' + t);
+        el.className = t === tab
+          ? 'py-2 rounded-xl font-arcade text-[10px] sm:text-xs btn-gold'
+          : 'py-2 rounded-xl font-arcade text-[10px] sm:text-xs bg-black/70 border border-amber-500/35 text-amber-200';
+      });
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const list = getMergedLeaderboard(lbTab);
+      const metricVal = (p) => lbTab === 'bigwin' ? fmt(p.bigWin) : lbTab === 'vip' ? `VIP ${p.level}` : fmt(p.coins);
+      const metricLabel = lbTab === 'bigwin' ? 'BEST WIN' : lbTab === 'vip' ? 'VIP TIER' : 'COINS';
+
+      // Top 3 Royal Podium (#2 left, #1 center elevated, #3 right)
+      const p1 = list[0], p2 = list[1], p3 = list[2];
+      const podiumCard = (p, rank, borderCol, badgeBg, elevate) => !p ? '<div></div>' : `
+        <div onclick="openPlayerInspector('${p.uid}')" class="cursor-pointer rounded-2xl p-2.5 sm:p-3 text-center bg-gradient-to-b from-[#1e152b] to-[#0a0812] border-2 ${borderCol} ${elevate ? '-mt-4 shadow-[0_0_26px_rgba(230,180,34,0.45)]' : ''} hover:brightness-110 transition">
+          <div class="inline-block px-2 py-0.5 rounded-full ${badgeBg} font-arcade text-[9px] sm:text-[10px] font-black mb-1.5">${rank === 1 ? '👑 #1 KING' : rank === 2 ? '🥈 #2' : '🥉 #3'}</div>
+          <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-xl border-2 ${borderCol} overflow-hidden bg-black mb-1.5">${getAvatarSvg(p.avatar)}</div>
+          <div class="font-bold text-xs sm:text-sm text-white truncate">${p.name}</div>
+          <div class="font-mono text-[9px] text-amber-300/75">UID: ${p.uid}</div>
+          <div class="mt-1 font-arcade text-xs sm:text-sm text-amber-300">${metricVal(p)}</div>
+          <div class="text-[8px] font-hud text-amber-200/60 tracking-widest">${metricLabel}</div>
+        </div>`;
+
+      document.getElementById('lb-podium').innerHTML =
+        podiumCard(p2, 2, 'border-slate-300', 'bg-slate-200 text-slate-900', false) +
+        podiumCard(p1, 1, 'border-amber-400', 'bg-amber-400 text-black', true) +
+        podiumCard(p3, 3, 'border-amber-700', 'bg-amber-700 text-amber-100', false);
+
+      // Remaining Ranked Rows (#4+)
+      document.getElementById('lb-rows').innerHTML = list.slice(3).map((p, i) => {
+        const rank = i + 4;
+        const isMe = player && p.uid === player.uid;
+        return `
+          <div onclick="openPlayerInspector('${p.uid}')" class="cursor-pointer flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${isMe ? 'bg-amber-500/20 border-2 border-amber-400' : 'bg-black/60 border border-amber-500/25 hover:border-amber-400/60'} transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-arcade text-xs text-amber-300 w-7 shrink-0">#${rank}</span>
+              <div class="w-8 h-8 rounded-lg overflow-hidden border border-amber-400/50 shrink-0">${getAvatarSvg(p.avatar)}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-white truncate">${p.name} ${isMe ? '<span class="text-emerald-400 text-[10px]">(YOU)</span>' : ''}</div>
+                <div class="font-mono text-[10px] text-amber-200/65">UID: ${p.uid} • VIP ${p.level}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-arcade text-xs sm:text-sm text-amber-300">${metricVal(p)}</div>
+              <div class="text-[9px] text-amber-200/55">${metricLabel}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Sticky YOUR POSITION Bar
+      const myIdx = player ? list.findIndex(x => x.uid === player.uid) : -1;
+      const myBar = document.getElementById('lb-your-pos');
+      if (player && myIdx >= 0) {
+        const myRank = myIdx + 1;
+        const above = myIdx > 0 ? list[myIdx - 1] : null;
+        let chaseTxt = '👑 You are #1 Champion!';
+        if (above) {
+          if (lbTab === 'coins') chaseTxt = `Need +${fmt(Math.max(1, (above.coins || 0) - player.coins + 1))} Coins to pass #${myRank - 1} (${above.name})`;
+          else if (lbTab === 'bigwin') chaseTxt = `Need ${fmt((above.bigWin || 0) + 1)} Best Win to pass #${myRank - 1}`;
+          else chaseTxt = `Reach VIP ${above.level + 1} to pass #${myRank - 1}`;
+        }
+        myBar.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-1 rounded-lg bg-amber-400 text-black font-arcade text-xs font-black">YOUR RANK #${myRank}</span>
+            <span class="font-bold text-white">${player.name}</span>
+          </div>
+          <div class="text-amber-200 font-hud text-xs">${chaseTxt}</div>`;
+      } else {
+        myBar.innerHTML = `<span class="text-amber-200">Login to track your live global rank!</span>`;
+      }
+    }
+
+    function openPlayerInspector(uid) {
+      SFX.click();
+      const list = getMergedLeaderboard('coins');
+      const p = list.find(x => x.uid === uid);
+      if (!p) return;
+      document.getElementById('insp-avatar').innerHTML = getAvatarSvg(p.avatar);
+      document.getElementById('insp-name').textContent = p.name;
+      document.getElementById('insp-uid').textContent = `UID: ${p.uid}`;
+      document.getElementById('insp-vip').textContent = `VIP ${p.level || 1}`;
+      document.getElementById('insp-coins').textContent = fmt(p.coins);
+      document.getElementById('insp-spins').textContent = fmt(p.totalSpins || 0);
+      document.getElementById('insp-bigwin').textContent = fmt(p.bigWin || 0);
+      document.getElementById('modal-inspector').classList.remove('hidden');
+      document.getElementById('modal-inspector').classList.add('flex');
+    }
+
+    /* =========================================================================
+       7. HUD, PROFILE, ADD COIN VAULT, TASKS & ANNOUNCEMENTS
+       ========================================================================= */
+    function updateHUD() {
+      if (!player) return;
+      document.getElementById('hud-avatar-svg').innerHTML = getAvatarSvg(player.avatar);
+      document.getElementById('hud-name').textContent = player.name;
+      document.getElementById('hud-uid').textContent = player.uid;
+      document.getElementById('hud-level').textContent = player.level || 1;
+      document.getElementById('hud-coins').textContent = fmt(player.coins);
+      document.getElementById('ctrl-balance').textContent = fmt(player.coins);
+      document.getElementById('ctrl-bet').textContent = fmt(currentBet);
+      const hasClaimable = getDailyTasks().some(t => t.repeatable ? t.ready : (t.prog >= t.max && !(player.claimedTasks || []).includes(t.id)));
+      document.getElementById('tasks-notif-dot').classList.toggle('hidden', !hasClaimable);
+      updateRankPill();
+    }
+
+    function openProfileModal() {
+      if (!player) return;
+      SFX.click();
+      document.getElementById('prof-avatar-svg').innerHTML = getAvatarSvg(player.avatar);
+      document.getElementById('prof-name').textContent = player.name;
+      document.getElementById('prof-uid').textContent = player.uid;
+      document.getElementById('prof-level').textContent = player.level || 1;
+      document.getElementById('prof-xp-bar').style.width = `${(((player.totalSpins || 0) % 15) / 15) * 100}%`;
+      document.getElementById('prof-coins').textContent = fmt(player.coins);
+      document.getElementById('prof-bigwin').textContent = fmt(player.bigWin || 0);
+      document.getElementById('prof-spins').textContent = fmt(player.totalSpins || 0);
+      document.getElementById('prof-wins').textContent = fmt(player.totalWins || 0);
+      updateRankPill();
+      document.getElementById('modal-profile').classList.remove('hidden');
+      document.getElementById('modal-profile').classList.add('flex');
+    }
+
+    function copyUid(customUid = null) {
+      const val = customUid || (player && player.uid);
+      if (!val) return;
+      const ta = document.createElement('textarea');
+      ta.value = val; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(`UID ${val} Copied!`); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openAddCoinModal() {
+      SFX.click();
+      document.getElementById('emergency-refill-box').classList.toggle('hidden', !player || player.coins >= 100);
+      document.getElementById('modal-addcoin').classList.remove('hidden');
+      document.getElementById('modal-addcoin').classList.add('flex');
+    }
+
+    function grantCoins(amt, label) {
+      if (!player) return;
+      player.coins += amt;
+      player.totalCoinsEarned = (player.totalCoinsEarned || 0) + amt;
+      persistCurrentPlayer(); updateHUD(); SFX.coin();
+      showToast(`+${fmt(amt)} Coins Added (${label})!`);
+      closeModal('modal-addcoin');
+    }
+
+    function redeemPromoCode() {
+      if (!player) return;
+      const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+      const map = { AKKI500: 500, VIP2026: 2500 };
+      if (!map[code]) { showToast('Invalid Promo Code! Try AKKI500 or VIP2026'); return; }
+      player.redeemedPromos = player.redeemedPromos || [];
+      if (player.redeemedPromos.includes(code)) { showToast('Promo code already redeemed!'); return; }
+      player.redeemedPromos.push(code);
+      grantCoins(map[code], `Promo ${code}`);
+      document.getElementById('promo-code-input').value = '';
+    }
+
+    function getDailyTasks() {
+      if (!player) return [];
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const loopReady = Math.floor((player.totalSpins || 0) / 10) > (player.loopClaimedCount || 0);
+      return [
+        { id: 'wa_bday', title: 'WhatsApp pe Birthday Wish karo (9694829106)', desc: 'Send "Happy Birthday AKKI!" on WhatsApp to unlock +250 Coins', reward: 250, prog: player.waWished ? 1 : 0, max: 1, specialWa: true },
+        { id: 'spin_5', title: 'Spin 5 Times', desc: 'Complete 5 rounds across any casino game', reward: 200, prog: Math.min(5, player.totalSpins || 0), max: 5 },
+        { id: 'games_2', title: 'Play 2 Different Games', desc: 'Try at least 2 different games in AKKIJI01', reward: 250, prog: Math.min(2, (player.gamesPlayed || []).length), max: 2 },
+        { id: 'big_win_1', title: 'Hit a Big Win', desc: 'Win 100+ coins in a single round', reward: 350, prog: (player.bigWin || 0) >= 100 ? 1 : 0, max: 1 },
+        { id: 'arcade_1', title: 'Play an Arcade Game', desc: 'Play Fishing King, Crash Jet, Mines, or Plinko', reward: 300, prog: Math.min(1, player.arcadePlays || 0), max: 1 },
+        { id: 'checkin_' + todayKey, title: 'Daily VIP Check-In', desc: 'Claim your daily attendance reward', reward: 200, prog: 1, max: 1 },
+        { id: 'loop_10', title: 'Repeatable 10-Spin Loop', desc: `Every 10 spins grants +250 Coins (${(player.totalSpins || 0) % 10}/10)`, reward: 250, prog: loopReady ? 10 : ((player.totalSpins || 0) % 10), max: 10, repeatable: true, ready: loopReady }
+      ];
+    }
+
+    function openWhatsAppBirthday() {
+      if (!player) return;
+      SFX.click();
+      player.waWished = true;
+      persistCurrentPlayer();
+      const phone = '919694829106';
+      const msg = encodeURIComponent('Happy Birthday AKKI!');
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+      renderTasksModal();
+      showToast('WhatsApp opened! Claim your +250 Coins now.');
+    }
+
+    function copyBirthdayNumber() {
+      SFX.click();
+      const ta = document.createElement('textarea');
+      ta.value = '9694829106'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('9694829106 Copied!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openTasksModal() {
+      SFX.click();
+      document.getElementById('modal-tasks').classList.remove('hidden');
+      document.getElementById('modal-tasks').classList.add('flex');
+      renderTasksModal();
+    }
+
+    function switchTasksTab(tab) {
+      SFX.click();
+      tasksTab = tab;
+      document.getElementById('tasks-tab-daily').className = tab === 'daily' ? 'py-2 rounded-xl font-arcade text-xs btn-gold' : 'py-2 rounded-xl font-arcade text-xs bg-black/60 border border-amber-500/40 text-amber-200';
+      document.getElementById('tasks-tab-mega').className = tab === 'mega' ? 'py-2 rounded-xl font-arcade text-xs btn-gold' : 'py-2 rounded-xl font-arcade text-xs bg-black/60 border border-amber-500/40 text-amber-200';
+      renderTasksModal();
+    }
+
+    function renderTasksModal() {
+      if (!player) return;
+      const earned = Math.max(player.coins, player.totalCoinsEarned || 0);
+      const pct = Math.min(100, Math.max(1, (earned / GRAND_TARGET_COINS) * 100));
+      document.getElementById('milestone-current').textContent = fmt(earned);
+      document.getElementById('milestone-progress-bar').style.width = `${pct}%`;
+
+      const box = document.getElementById('tasks-content');
+      if (tasksTab === 'daily') {
+        box.innerHTML = getDailyTasks().map(t => {
+          const claimed = !t.repeatable && (player.claimedTasks || []).includes(t.id);
+          const ready = t.repeatable ? t.ready : (t.prog >= t.max && !claimed);
+          const waBtns = t.specialWa ? `
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button onclick="openWhatsAppBirthday()" class="btn-emerald px-2.5 py-1 rounded-lg font-arcade text-[10px]">WISH ON WHATSAPP</button>
+              <button onclick="copyBirthdayNumber()" class="px-2.5 py-1 rounded-lg bg-black/70 border border-amber-400/60 text-amber-200 font-arcade text-[10px]">COPY 9694829106</button>
+            </div>` : '';
+          return `
+            <div class="flex items-center justify-between gap-3 bg-black/60 border ${t.specialWa ? 'border-emerald-400/80' : ready ? 'border-emerald-400' : 'border-amber-500/25'} rounded-xl p-3">
+              <div class="flex-1">
+                <div class="font-bold text-amber-100">${t.title}</div>
+                <div class="text-[11px] text-amber-200/70">${t.desc}</div>
+                ${waBtns}
+                <div class="mt-1.5 w-full bg-black rounded-full h-1.5 overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.min(100, (t.prog / t.max) * 100)}%"></div></div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-arcade text-xs text-amber-300 mb-1">+${fmt(t.reward)}</div>
+                ${claimed ? `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-white/50 font-arcade text-[10px]">CLAIMED</span>`
+                  : ready ? `<button onclick="claimTaskReward('${t.id}', ${t.reward}, ${!!t.repeatable})" class="btn-emerald px-3 py-1 rounded-lg font-arcade text-[10px]">CLAIM</button>`
+                  : `<span class="text-[10px] font-mono text-amber-200/60">${fmt(t.prog)}/${fmt(t.max)}</span>`}
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        const tiers = [
+          { id: 't1', title: 'Tier 1: Royal Bronze Vault', req: 5000, reward: 'Golden VIP Emblem + 2,500 Coins', bonus: 2500 },
+          { id: 't2', title: 'Tier 2: Imperial Sapphire Vault', req: 100000, reward: 'Sapphire Crown Badge + 25,000 Coins', bonus: 25000 },
+          { id: 't3', title: 'Tier 3: Sovereign Diamond Vault', req: 10000000, reward: 'Diamond Emperor Frame + 500,000 Coins', bonus: 500000 },
+          { id: 't4', title: 'GRAND SHANDAAR INAAM (9,694,829,106)', req: GRAND_TARGET_COINS, reward: 'AKKIJI01 Royal Empire Trophy + Lifetime VIP Sovereign', bonus: 10000000 }
+        ];
+        box.innerHTML = tiers.map(tr => {
+          const unlocked = earned >= tr.req;
+          const claimed = (player.claimedTiers || []).includes(tr.id);
+          return `
+            <div class="bg-black/65 border ${unlocked ? 'border-amber-400' : 'border-amber-500/25'} rounded-xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-royal font-bold text-amber-300">${tr.title}</div>
+                <div class="text-[11px] text-amber-100/80">${tr.reward}</div>
+                <div class="text-[10px] font-mono text-amber-200/60 mt-0.5">Target: ${fmt(tr.req)} Coins</div>
+              </div>
+              <div>
+                ${claimed ? `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-white/50 font-arcade text-[10px]">UNLOCKED</span>`
+                  : unlocked ? `<button onclick="claimTierReward('${tr.id}', ${tr.bonus})" class="btn-gold px-3 py-1.5 rounded-lg font-arcade text-[10px]">UNLOCK</button>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-black border border-amber-500/30 text-amber-300/60 font-arcade text-[10px]">LOCKED</span>`}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function claimTaskReward(id, reward, repeatable) {
+      if (!player) return;
+      if (repeatable) player.loopClaimedCount = (player.loopClaimedCount || 0) + 1;
+      else { player.claimedTasks = player.claimedTasks || []; player.claimedTasks.push(id); }
+      player.coins += reward;
+      player.totalCoinsEarned = (player.totalCoinsEarned || 0) + reward;
+      persistCurrentPlayer(); updateHUD(); renderTasksModal(); SFX.coin();
+      showToast(`Task Completed! +${fmt(reward)} Coins!`);
+    }
+
+    function claimTierReward(id, bonus) {
+      if (!player) return;
+      player.claimedTiers = player.claimedTiers || [];
+      player.claimedTiers.push(id);
+      player.coins += bonus;
+      player.totalCoinsEarned = (player.totalCoinsEarned || 0) + bonus;
+      persistCurrentPlayer(); updateHUD(); renderTasksModal();
+      triggerCinematicWin('mega', bonus);
+    }
+
+    const marqueeWins = [
+      { tag: 'LIVE', name: 'Maharaja_Vikram', uid: '88492011', amt: 14500, game: 'AKKI GARUDA 1000' },
+      { tag: 'MEGA', name: 'Aarav_VIP', uid: '73910482', amt: 28400, game: 'AKKI FLAME JACKPOT' },
+      { tag: 'BOSS', name: 'Karan_Emperor', uid: '55102938', amt: 9200, game: 'AKKI FISHING KING' }
+    ];
+    function renderMarquee() {
+      const items = [...marqueeWins, ...marqueeWins].map(w =>
+        `<span><span class="text-amber-400 font-bold">${w.tag}</span> • <strong class="text-amber-300">${w.name}</strong> <span class="text-amber-200/70">[UID: ${w.uid}]</span> won <strong class="text-emerald-400">${fmt(w.amt)} Coins</strong> in ${w.game}</span>`
+      ).join('');
+      document.getElementById('global-win-ticker').innerHTML = items;
+    }
+    function announcePlayerWin(gameTitle, amt) {
+      if (!player) return;
+      marqueeWins.unshift({ tag: amt >= 5000 ? 'MEGA' : 'WIN', name: player.name, uid: player.uid, amt, game: gameTitle });
+      if (marqueeWins.length > 8) marqueeWins.pop();
+      renderMarquee();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, copyableUid = null) {
+      const t = document.getElementById('toast-box');
+      t.innerHTML = `<span>${msg}</span>` + (copyableUid ? `<button onclick="copyUid('${copyableUid}')" class="px-2.5 py-0.5 rounded-full bg-black text-amber-300 font-arcade text-[10px]">COPY UID</button>` : '');
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, copyableUid ? 6000 : 2800);
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('btn-sfx').textContent = sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+    }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('btn-voice').textContent = voiceEnabled ? '🗣️ VOX' : '🤫 VOX';
+    }
+
+    /* =========================================================================
+       8. 12 GAMES CATALOG, LOBBY & NAVIGATION
+       ========================================================================= */
+    const GAMES = [
+      { id: 'garuda', cat: 'jili', title: 'AKKI GARUDA 1000', sub: '3×3 + 1000x Reel • EX Nudge 50', badge: 'FLAGSHIP', art: () => ART.garuda(), bg: 'from-[#3b1c0a] via-[#1c0b04] to-[#0c0712]' },
+      { id: 'gems', cat: 'jili', title: 'FORTUNE GEMS AKKI', sub: 'Faceted 3×3 Gems + Multiplier', badge: 'JILI', art: () => ART.sapphire(), bg: 'from-[#082c4d] via-[#05152b] to-[#0a0614]' },
+      { id: 'superace', cat: 'jili', title: 'SUPER ACE GOLD', sub: '5×4 Cascading Cards • x5 Combo', badge: 'CASCADE', art: () => `<div class="font-royal font-black text-3xl text-gold-metal border-2 border-amber-400 px-3 py-1 rounded-lg bg-black/60">A♠</div>`, bg: 'from-[#3d2d00] via-[#1c1300] to-[#0d0614]' },
+      { id: 'flame', cat: 'jili', title: 'AKKI FLAME JACKPOT', sub: '5×3 Hold & Spin • Blazing Orbs', badge: 'LINK', art: () => ART.ruby(), bg: 'from-[#4d0d00] via-[#240400] to-[#0a0510]' },
+      { id: 'royal777', cat: 'jili', title: 'AKKI ROYAL 777', sub: 'Classic 3-Reel + Quick Jackpot', badge: 'CLASSIC', art: () => `<div class="font-royal font-black text-4xl text-gold-metal">777</div>`, bg: 'from-[#2e094f] via-[#150429] to-[#06091c]' },
+      { id: 'wheel', cat: 'jili', title: 'AKKI POWER WHEEL', sub: 'Illuminated 4-Theme Luxury Wheel', badge: '4 THEMES', art: () => ART.crown(), bg: 'from-[#0d3b2e] via-[#061c24] to-[#1a0926]' },
+      { id: 'fishing', cat: 'arcade', title: 'AKKI FISHING KING', sub: '60fps Deep-Ocean Laser Shooter', badge: 'ARCADE', art: () => ART.emerald(), bg: 'from-[#043652] via-[#021b30] to-[#020b17]' },
+      { id: 'crash', cat: 'arcade', title: 'AKKI CRASH JET', sub: 'Tactical Radar • Live Cash Out', badge: 'LIVE', art: () => `<div class="font-arcade text-2xl text-cyan-300">25.0x</div>`, bg: 'from-[#1e1038] via-[#100821] to-[#06030d]' },
+      { id: 'mines', cat: 'arcade', title: 'AKKI MINES', sub: '5×5 Obsidian Diamonds vs Mines', badge: 'INSTANT', art: () => ART.diamond(), bg: 'from-[#063829] via-[#031c15] to-[#050a12]' },
+      { id: 'plinko', cat: 'arcade', title: 'AKKI PLINKO', sub: 'Physics Steel Ball • 25x Pockets', badge: 'PHYSICS', art: () => `<div class="font-arcade text-2xl text-amber-300">25x</div>`, bg: 'from-[#331a00] via-[#1a0d00] to-[#0a0612]' },
+      { id: 'dragontiger', cat: 'casino', title: 'DRAGON TIGER LIVE', sub: 'VIP Casino Felt • 3D Embossed Cards', badge: 'TABLE', art: () => ART.ruby(), bg: 'from-[#073d22] via-[#042113] to-[#030d08]' },
+      { id: 'roulette', cat: 'casino', title: 'ROYAL ROULETTE', sub: 'European Wheel • 35x Zero Payout', badge: 'VIP', art: () => ART.crown(), bg: 'from-[#073d22] via-[#122618] to-[#030d08]' }
+    ];
+
+    function renderLobby(cat = 'all') {
+      const list = cat === 'all' ? GAMES : GAMES.filter(g => g.cat === cat);
+      document.getElementById('lobby-games-grid').innerHTML = list.map(g => `
+        <div onclick="openGame('${g.id}')" class="cabinet-card cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-b ${g.bg} border border-amber-500/45 p-4 flex flex-col justify-between min-h-[195px] relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded bg-black/70 border border-amber-400/50 text-[9px] font-arcade text-amber-300">${g.badge}</span>
+            <span class="text-[9px] font-hud uppercase tracking-widest text-amber-200/60">${g.cat}</span>
+          </div>
+          <div class="my-3 h-20 flex items-center justify-center">${g.art()}</div>
+          <div>
+            <div class="font-royal font-black text-base text-gold-metal leading-tight">${g.title}</div>
+            <div class="text-[11px] text-amber-100/75 mt-0.5">${g.sub}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    function filterLobby(cat) {
+      SFX.click();
+      ['all', 'jili', 'arcade', 'casino'].forEach(c => {
+        const el = document.getElementById('tab-' + c);
+        el.className = c === cat
+          ? 'lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] btn-gold'
+          : 'lobby-tab px-4 py-2 rounded-xl font-arcade text-[11px] bg-black/60 border border-amber-500/40 text-amber-200';
+      });
+      renderLobby(cat);
+    }
+
+    function cleanupActiveGame() {
+      autoSpin = false; clearTimeout(autoTimer); isSpinning = false;
+      if (activeCleanupFn) { try { activeCleanupFn(); } catch (e) {} activeCleanupFn = null; }
+      const bAuto = document.getElementById('btn-auto');
+      if (bAuto) bAuto.classList.remove('btn-gold');
+    }
+
+    function goToLobby() {
+      cleanupActiveGame(); activeGame = null;
+      document.getElementById('view-game').classList.add('hidden');
+      document.getElementById('view-lobby').classList.remove('hidden');
+      document.getElementById('btn-back-lobby').classList.add('hidden');
+      updateHUD();
+    }
+
+    function openGame(id) {
+      if (!player) { document.getElementById('modal-auth').classList.remove('hidden'); return; }
+      SFX.airWhoosh();
+      cleanupActiveGame(); activeGame = id;
+      player.gamesPlayed = player.gamesPlayed || [];
+      if (!player.gamesPlayed.includes(id)) { player.gamesPlayed.push(id); persistCurrentPlayer(); }
+
+      document.getElementById('view-lobby').classList.add('hidden');
+      document.getElementById('view-game').classList.remove('hidden');
+      document.getElementById('btn-back-lobby').classList.remove('hidden');
+      document.getElementById('ctrl-win').textContent = '0';
+
+      const slotIds = ['garuda', 'flame', 'royal777', 'gems', 'superace'];
+      document.getElementById('slot-control-bar').classList.toggle('hidden', !slotIds.includes(id));
+
+      if (id === 'garuda') renderGaruda();
+      else if (id === 'flame') renderFlame();
+      else if (id === 'royal777') renderRoyal777();
+      else if (id === 'wheel') renderRoyalWheel();
+      else if (id === 'gems') renderFortuneGems();
+      else if (id === 'superace') renderSuperAce();
+      else if (id === 'fishing') renderFishingKing();
+      else if (id === 'crash') renderCrashJet();
+      else if (id === 'mines') renderMines();
+      else if (id === 'plinko') renderPlinko();
+      else if (id === 'dragontiger') renderDragonTiger();
+      else if (id === 'roulette') renderRoulette();
+      updateHUD();
+    }
+
+    function changeBet(dir) {
+      if (isSpinning) return;
+      SFX.click();
+      betIndex = Math.max(0, Math.min(BET_STEPS.length - 1, betIndex + dir));
+      currentBet = BET_STEPS[betIndex];
+      updateHUD();
+    }
+    function setMaxBet() { if (!isSpinning) { SFX.click(); betIndex = BET_STEPS.length - 1; currentBet = BET_STEPS[betIndex]; updateHUD(); } }
+    function toggleTurbo() { SFX.click(); turboMode = !turboMode; document.getElementById('btn-turbo').classList.toggle('btn-gold', turboMode); }
+    function toggleAutoSpin() {
+      SFX.click(); autoSpin = !autoSpin;
+      document.getElementById('btn-auto').classList.toggle('btn-gold', autoSpin);
+      if (autoSpin && !isSpinning) handleSpinClick();
+    }
+
+    function handleSpinClick() {
+      if (isSpinning || !activeGame) return;
+      if (activeGame === 'garuda') spinGaruda();
+      else if (activeGame === 'flame') spinFlame();
+      else if (activeGame === 'royal777') spinRoyal777();
+      else if (activeGame === 'gems') spinFortuneGems();
+      else if (activeGame === 'superace') spinSuperAce();
+    }
+
+    function processWin(winAmt, betRef, gameTitle, customCue = null) {
+      const w = Math.floor(winAmt);
+      document.getElementById('ctrl-tx-id').textContent = `TX-${Date.now().toString().slice(-6)}-${String(txCounter++).padStart(4, '0')}`;
+      if (w > 0) {
+        player.coins += w;
+        player.totalCoinsEarned = (player.totalCoinsEarned || 0) + w;
+        player.totalWins = (player.totalWins || 0) + 1;
+        if (w > (player.bigWin || 0)) player.bigWin = w;
+        document.getElementById('ctrl-win').textContent = fmt(w);
+        persistCurrentPlayer(); updateHUD();
+        const ratio = w / Math.max(1, betRef);
+        if (ratio >= 2) announcePlayerWin(gameTitle, w);
+        if (ratio >= 50) { triggerCinematicWin('ultra', w); return; }
+        else if (ratio >= 25) { triggerCinematicWin('mega', w); return; }
+        else if (ratio >= 10) { triggerCinematicWin('big', w); return; }
+        else { SFX.fanfare(); if (customCue) VOICE.cue(customCue); else VOICE.normal(); }
+      } else {
+        document.getElementById('ctrl-win').textContent = '0';
+        persistCurrentPlayer(); updateHUD();
+      }
+    }
+
+    function scheduleAuto() {
+      if (autoSpin && activeGame) autoTimer = setTimeout(() => { if (autoSpin && !isSpinning) handleSpinClick(); }, turboMode ? 450 : 950);
+    }
+
+    /* =========================================================================
+       9. ALL 12 DISTINCT REALISTIC PLAYABLE GAMES (40% WIN ENGINE)
+       ========================================================================= */
+    const SLOT_SYMS = [
+      { id: 'ruby', html: () => ART.ruby(), mult: 3 },
+      { id: 'sapphire', html: () => ART.sapphire(), mult: 2.5 },
+      { id: 'emerald', html: () => ART.emerald(), mult: 2 },
+      { id: 'diamond', html: () => ART.diamond(), mult: 4 },
+      { id: 'crown', html: () => ART.crown(), mult: 5 }
+    ];
+
+    // --- 1. AKKI GARUDA 1000 ---
+    let garudaEx = false;
+    function renderGaruda() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl temple-stone-frame p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="font-royal font-black text-xl sm:text-2xl text-gold-metal">AKKI GARUDA 1000</div>
+              <div class="text-[11px] text-amber-200/75">3×3 Reels + 4th Multiplier Reel (up to 1000x) • EX Nudge 50</div>
+            </div>
+            <button id="btn-garuda-ex" onclick="toggleGarudaEx()" class="px-3 py-1.5 rounded-xl bg-black/70 border border-amber-400/60 font-arcade text-xs text-amber-300">EX BET: OFF (+50%)</button>
+          </div>
+          <div class="grid grid-cols-4 gap-2 max-w-xl mx-auto">
+            <div id="g-grid" class="col-span-3 grid grid-cols-3 gap-2"></div>
+            <div id="g-mult-col" class="grid grid-rows-3 gap-2"></div>
+          </div>
+        </div>`;
+      const gg = document.getElementById('g-grid'), gm = document.getElementById('g-mult-col');
+      for (let i = 0; i < 9; i++) gg.innerHTML += `<div id="gc-${i}" class="h-20 sm:h-24 rounded-xl bg-black/70 border border-amber-500/45 flex items-center justify-center">${SLOT_SYMS[i % 5].html()}</div>`;
+      [2, 5, 15].forEach((m, i) => gm.innerHTML += `<div id="gm-${i}" class="h-20 sm:h-24 rounded-xl bg-gradient-to-b from-amber-900/50 to-black border ${i===1?'border-amber-300':'border-amber-500/35'} flex items-center justify-center font-arcade text-lg text-amber-300">${m}x</div>`);
+    }
+    function toggleGarudaEx() {
+      SFX.click(); garudaEx = !garudaEx;
+      const b = document.getElementById('btn-garuda-ex');
+      b.textContent = garudaEx ? 'EX BET: ON (+50%)' : 'EX BET: OFF (+50%)';
+      b.classList.toggle('btn-gold', garudaEx);
+    }
+    function spinGaruda() {
+      const cost = garudaEx ? Math.floor(currentBet * 1.5) : currentBet;
+      if (player.coins < cost) { autoSpin = false; openAddCoinModal(); return; }
+      isSpinning = true; player.coins -= cost; player.totalSpins++; player.garudaSpins = (player.garudaSpins || 0) + 1; updateHUD();
+      for (let i = 0; i < 9; i++) { const c = document.getElementById(`gc-${i}`); c.classList.add('spinning-cell'); c.classList.remove('win-cell'); }
+      for (let i = 0; i < 3; i++) document.getElementById(`gm-${i}`).classList.add('spinning-cell');
+      SFX.spinTick();
+      const willWin = Math.random() < (garudaEx ? 0.46 : BASE_WIN_CHANCE);
+      setTimeout(() => {
+        const res = [];
+        const winSym = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+        for (let i = 0; i < 9; i++) {
+          const sym = (willWin && i >= 3 && i <= 5) ? winSym : SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+          res.push(sym);
+          const el = document.getElementById(`gc-${i}`);
+          el.classList.remove('spinning-cell'); el.innerHTML = sym.html();
+          if (willWin && i >= 3 && i <= 5) el.classList.add('win-cell');
+        }
+        const multPool = garudaEx ? [2, 5, 10, 15, 25, 50, 100] : [1, 2, 3, 5, 10, 25];
+        const chosenMult = multPool[Math.floor(Math.random() * multPool.length)];
+        [Math.max(1, chosenMult - 1), chosenMult, chosenMult * 2].forEach((m, i) => {
+          const el = document.getElementById(`gm-${i}`); el.classList.remove('spinning-cell');
+          el.textContent = (i === 1 && garudaEx && Math.random() < 0.15) ? 'NUDGE 50x' : `${m}x`;
+        });
+        SFX.reelStop();
+        const winAmt = willWin ? currentBet * winSym.mult * chosenMult : 0;
+        isSpinning = false;
+        processWin(winAmt, currentBet, 'AKKI GARUDA 1000');
+        scheduleAuto();
+      }, turboMode ? 320 : 680);
+    }
+
+    // --- 2. FORTUNE GEMS AKKI ---
+    function renderFortuneGems() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4">
+          <div class="font-royal font-black text-xl text-gold-metal text-center mb-3">FORTUNE GEMS AKKI • 3×3 + MULTIPLIER</div>
+          <div class="grid grid-cols-4 gap-2 max-w-xl mx-auto">
+            <div id="fg-grid" class="col-span-3 grid grid-cols-3 gap-2"></div>
+            <div id="fg-mult" class="flex flex-col justify-center items-center rounded-xl bg-gradient-to-b from-sky-900/50 to-black border-2 border-amber-400 p-2">
+              <div class="text-[10px] font-arcade text-sky-300">MULT</div>
+              <div id="fg-mult-val" class="font-arcade text-3xl text-gold-metal mt-1">5x</div>
+            </div>
+          </div>
+        </div>`;
+      const g = document.getElementById('fg-grid');
+      for (let i = 0; i < 9; i++) g.innerHTML += `<div id="fgc-${i}" class="h-20 sm:h-24 rounded-xl bg-black/75 border border-sky-400/40 flex items-center justify-center">${SLOT_SYMS[i % 4].html()}</div>`;
+    }
+    function spinFortuneGems() {
+      if (player.coins < currentBet) { autoSpin = false; openAddCoinModal(); return; }
+      isSpinning = true; player.coins -= currentBet; player.totalSpins++; updateHUD();
+      for (let i = 0; i < 9; i++) { const c = document.getElementById(`fgc-${i}`); c.classList.add('spinning-cell'); c.classList.remove('win-cell'); }
+      SFX.spinTick();
+      const willWin = Math.random() < BASE_WIN_CHANCE;
+      setTimeout(() => {
+        const winSym = SLOT_SYMS[Math.floor(Math.random() * 4)];
+        for (let i = 0; i < 9; i++) {
+          const sym = (willWin && i >= 3 && i <= 5) ? winSym : SLOT_SYMS[Math.floor(Math.random() * 4)];
+          const el = document.getElementById(`fgc-${i}`); el.classList.remove('spinning-cell'); el.innerHTML = sym.html();
+          if (willWin && i >= 3 && i <= 5) el.classList.add('win-cell');
+        }
+        const m = [1, 2, 3, 5, 10, 15][Math.floor(Math.random() * 6)];
+        document.getElementById('fg-mult-val').textContent = `${m}x`;
+        SFX.reelStop(); isSpinning = false;
+        processWin(willWin ? currentBet * winSym.mult * m : 0, currentBet, 'FORTUNE GEMS AKKI');
+        scheduleAuto();
+      }, turboMode ? 300 : 620);
+    }
+
+    // --- 3. SUPER ACE GOLD (CASCADING CARDS) ---
+    const ACE_CARDS = ['A♠', 'K♥', 'Q♦', 'J♣', '10♠', '★WILD'];
+    function renderSuperAce() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="font-royal font-black text-xl text-gold-metal">SUPER ACE GOLD</div>
+            <div id="sa-combo" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 font-arcade text-xs text-amber-300">COMBO x1</div>
+          </div>
+          <div id="sa-grid" class="grid grid-cols-5 gap-2 max-w-2xl mx-auto"></div>
+        </div>`;
+      const g = document.getElementById('sa-grid');
+      for (let i = 0; i < 15; i++) g.innerHTML += `<div id="sac-${i}" class="h-16 sm:h-20 rounded-xl bg-gradient-to-b from-[#2b1f05] to-black border border-amber-400/50 flex items-center justify-center font-royal font-black text-lg sm:text-2xl text-amber-200">${ACE_CARDS[i % 5]}</div>`;
+    }
+    function spinSuperAce() {
+      if (player.coins < currentBet) { autoSpin = false; openAddCoinModal(); return; }
+      isSpinning = true; player.coins -= currentBet; player.totalSpins++; updateHUD();
+      for (let i = 0; i < 15; i++) { const c = document.getElementById(`sac-${i}`); c.classList.add('spinning-cell'); c.classList.remove('win-cell'); }
+      SFX.spinTick();
+      const willWin = Math.random() < BASE_WIN_CHANCE;
+      setTimeout(() => {
+        const winCard = ACE_CARDS[Math.floor(Math.random() * 5)];
+        for (let i = 0; i < 15; i++) {
+          const el = document.getElementById(`sac-${i}`); el.classList.remove('spinning-cell');
+          const txt = (willWin && i >= 5 && i <= 9) ? (i === 7 ? '★WILD' : winCard) : ACE_CARDS[Math.floor(Math.random() * 5)];
+          el.textContent = txt;
+          if (willWin && i >= 5 && i <= 9) el.classList.add('win-cell');
+        }
+        const combo = willWin ? [2, 3, 5][Math.floor(Math.random() * 3)] : 1;
+        document.getElementById('sa-combo').textContent = `COMBO x${combo}`;
+        SFX.reelStop(); isSpinning = false;
+        processWin(willWin ? currentBet * 2.5 * combo : 0, currentBet, 'SUPER ACE GOLD');
+        scheduleAuto();
+      }, turboMode ? 320 : 650);
+    }
+
+    // --- 4. AKKI FLAME JACKPOT (HOLD & SPIN ORBS) ---
+    function renderFlame() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4 border-rose-500/60">
+          <div class="font-royal font-black text-xl text-gold-metal text-center mb-3">AKKI FLAME JACKPOT • BLAZING ORBS</div>
+          <div id="fl-grid" class="grid grid-cols-5 gap-2 max-w-2xl mx-auto"></div>
+        </div>`;
+      const g = document.getElementById('fl-grid');
+      for (let i = 0; i < 15; i++) g.innerHTML += `<div id="flc-${i}" class="h-16 sm:h-20 rounded-xl bg-black/75 border border-rose-500/40 flex items-center justify-center font-arcade text-xs text-amber-300">${i%3===0?'🔥 5x':''}</div>`;
+    }
+    function spinFlame() {
+      if (player.coins < currentBet) { autoSpin = false; openAddCoinModal(); return; }
+      isSpinning = true; player.coins -= currentBet; player.totalSpins++; updateHUD();
+      for (let i = 0; i < 15; i++) { const c = document.getElementById(`flc-${i}`); c.classList.add('spinning-cell'); c.classList.remove('win-cell'); }
+      SFX.spinTick();
+      const willWin = Math.random() < BASE_WIN_CHANCE;
+      setTimeout(() => {
+        let totalMult = 0;
+        for (let i = 0; i < 15; i++) {
+          const el = document.getElementById(`flc-${i}`); el.classList.remove('spinning-cell');
+          const isOrb = willWin && Math.random() < 0.35;
+          if (isOrb) {
+            const m = [2, 5, 10, 15, 50][Math.floor(Math.random() * 5)];
+            totalMult += m;
+            el.innerHTML = `<div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-300 via-orange-600 to-rose-900 border-2 border-amber-200 flex items-center justify-center font-arcade text-xs text-white shadow-[0_0_14px_#f97316]">${m}x</div>`;
+            el.classList.add('win-cell');
+          } else el.innerHTML = ART.ruby();
+        }
+        SFX.reelStop(); isSpinning = false;
+        processWin(willWin ? currentBet * Math.max(2, totalMult * 0.5) : 0, currentBet, 'AKKI FLAME JACKPOT');
+        scheduleAuto();
+      }, turboMode ? 320 : 650);
+    }
+
+    // --- 5. AKKI ROYAL 777 (CLASSIC + QUICK JACKPOT) ---
+    function renderRoyal777() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-5 max-w-xl mx-auto text-center">
+          <div class="font-royal font-black text-2xl text-gold-metal mb-3">AKKI ROYAL 777 • QUICK JACKPOT</div>
+          <div class="grid grid-cols-4 gap-2">
+            <div id="r7-0" class="h-28 rounded-xl bg-black border-2 border-amber-400/70 flex items-center justify-center font-royal font-black text-4xl text-gold-metal">7</div>
+            <div id="r7-1" class="h-28 rounded-xl bg-black border-2 border-amber-400/70 flex items-center justify-center font-royal font-black text-4xl text-gold-metal">7</div>
+            <div id="r7-2" class="h-28 rounded-xl bg-black border-2 border-amber-400/70 flex items-center justify-center font-royal font-black text-4xl text-gold-metal">7</div>
+            <div id="r7-3" class="h-28 rounded-xl bg-gradient-to-b from-amber-900/60 to-black border-2 border-amber-300 flex items-center justify-center font-arcade text-xs text-amber-300">MAJOR</div>
+          </div>
+        </div>`;
+    }
+    function spinRoyal777() {
+      if (player.coins < currentBet) { autoSpin = false; openAddCoinModal(); return; }
+      isSpinning = true; player.coins -= currentBet; player.totalSpins++; updateHUD();
+      for (let i = 0; i < 4; i++) { const c = document.getElementById(`r7-${i}`); c.classList.add('spinning-cell'); c.classList.remove('win-cell'); }
+      SFX.spinTick();
+      const willWin = Math.random() < BASE_WIN_CHANCE;
+      setTimeout(() => {
+        const syms = ['7', 'BAR', '10x', '5x'];
+        const chosen = syms[Math.floor(Math.random() * syms.length)];
+        for (let i = 0; i < 3; i++) {
+          const el = document.getElementById(`r7-${i}`); el.classList.remove('spinning-cell');
+          el.textContent = willWin ? chosen : syms[Math.floor(Math.random() * syms.length)];
+          if (willWin) el.classList.add('win-cell');
+        }
+        const jps = [{ n: 'MINI', m: 4 }, { n: 'MINOR', m: 8 }, { n: 'MAJOR', m: 15 }, { n: 'MEGA', m: 30 }, { n: 'GRAND', m: 60 }];
+        const jp = jps[Math.floor(Math.random() * jps.length)];
+        const r3 = document.getElementById('r7-3'); r3.classList.remove('spinning-cell'); r3.textContent = willWin ? jp.n : 'TRY';
+        SFX.reelStop(); isSpinning = false;
+        processWin(willWin ? currentBet * jp.m : 0, currentBet, 'AKKI ROYAL 777');
+        scheduleAuto();
+      }, turboMode ? 320 : 660);
+    }
+
+    // --- 6. AKKI POWER WHEEL (4 THEMES) ---
+    let wheelTheme = 'imperial', wheelAngle = 0;
+    const WHEEL_THEMES = {
+      imperial: { title: 'IMPERIAL ROYALE', colors: ['#8c1d18', '#b45309', '#1e293b', '#9a3412'] },
+      forest: { title: 'MYSTIC FOREST', colors: ['#065f46', '#047857', '#0f766e', '#115e59'] },
+      winter: { title: 'ROYAL WINTER', colors: ['#1e3a8a', '#1d4ed8', '#312e81', '#0369a1'] },
+      harvest: { title: 'GOLDEN HARVEST', colors: ['#92400e', '#b45309', '#78350f', '#a16207'] }
+    };
+    const WHEEL_PRIZES = [50, 100, 250, 500, 1000, 2500, 150, 750];
+    function renderRoyalWheel() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4 text-center max-w-xl mx-auto">
+          <div class="font-royal font-black text-xl text-gold-metal mb-2">AKKI POWER WHEEL • 4 LUXURY THEMES</div>
+          <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+            ${Object.keys(WHEEL_THEMES).map(k => `<button onclick="setWTheme('${k}')" class="px-2.5 py-1 rounded-lg font-arcade text-[10px] ${wheelTheme===k?'btn-gold':'bg-black/70 border border-amber-500/40 text-amber-200'}">${WHEEL_THEMES[k].title}</button>`).join('')}
+          </div>
+          <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72">
+            <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-amber-300"></div>
+            <canvas id="wheel-c" width="288" height="288" class="w-full h-full"></canvas>
+          </div>
+          <button id="btn-w-spin" onclick="spinRoyalWheel()" class="btn-gold px-8 py-3 rounded-xl font-arcade text-sm mt-3">SPIN WHEEL (FREE BONUS / 20 COINS)</button>
+        </div>`;
+      drawWheelCanvas();
+    }
+    function setWTheme(k) { SFX.click(); wheelTheme = k; renderRoyalWheel(); }
+    function drawWheelCanvas() {
+      const c = document.getElementById('wheel-c'); if (!c) return;
+      const ctx = c.getContext('2d'), cx = 144, cy = 144, r = 132, seg = (Math.PI * 2) / WHEEL_PRIZES.length;
+      const cols = WHEEL_THEMES[wheelTheme].colors;
+      ctx.clearRect(0, 0, 288, 288);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(wheelAngle);
+      WHEEL_PRIZES.forEach((p, i) => {
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, i * seg, (i + 1) * seg); ctx.closePath();
+        ctx.fillStyle = cols[i % cols.length]; ctx.fill();
+        ctx.strokeStyle = '#e6b422'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.rotate(i * seg + seg / 2);
+        ctx.fillStyle = '#fff6cc'; ctx.font = 'bold 13px Orbitron'; ctx.textAlign = 'right';
+        ctx.fillText(p, r - 14, 5); ctx.restore();
+      });
+      ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fillStyle = '#e6b422'; ctx.fill();
+      ctx.fillStyle = '#1f1100'; ctx.font = '900 14px Cinzel'; ctx.textAlign = 'center'; ctx.fillText('A', 0, 5);
+      ctx.restore();
+    }
+    function spinRoyalWheel() {
+      if (isSpinning) return;
+      isSpinning = true; SFX.click();
+      const target = wheelAngle + Math.PI * 8 + Math.random() * Math.PI * 2;
+      const start = wheelAngle, t0 = performance.now(), dur = 2600;
+      function anim(t) {
+        const p = Math.min(1, (t - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        wheelAngle = start + (target - start) * ease;
+        drawWheelCanvas();
+        if (p < 1) requestAnimationFrame(anim);
+        else {
+          isSpinning = false;
+          const prize = WHEEL_PRIZES[Math.floor(Math.random() * WHEEL_PRIZES.length)];
+          player.totalSpins++;
+          processWin(prize, 20, 'AKKI POWER WHEEL');
+        }
+      }
+      requestAnimationFrame(anim);
+    }
+
+    // --- 7. AKKI FISHING KING (60FPS CANVAS SHOOTER) ---
+    function renderFishingKing() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-3 text-center">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-royal font-black text-lg text-gold-metal">AKKI FISHING KING • DEEP OCEAN</div>
+            <div class="text-xs font-arcade text-cyan-300">TAP / CLICK TO FIRE (10 COINS)</div>
+          </div>
+          <canvas id="fish-c" width="680" height="320" class="w-full h-72 sm:h-80 rounded-xl bg-gradient-to-b from-[#03263d] to-[#020c18] border border-cyan-400/50 cursor-crosshair block"></canvas>
+        </div>`;
+      const c = document.getElementById('fish-c'), ctx = c.getContext('2d');
+      let fishes = [], bullets = [], raf;
+      const spawn = () => {
+        const boss = Math.random() < 0.14;
+        fishes.push({ x: -40, y: 40 + Math.random() * 220, vx: boss ? 1.1 : 1.6 + Math.random() * 1.4, r: boss ? 28 : 16, hp: boss ? 3 : 1, val: boss ? 250 : 35, boss });
+      };
+      for (let i = 0; i < 6; i++) spawn();
+      c.onclick = (e) => {
+        if (!player || player.coins < 10) { openAddCoinModal(); return; }
+        const rect = c.getBoundingClientRect();
+        const tx = (e.clientX - rect.left) * (680 / rect.width), ty = (e.clientY - rect.top) * (320 / rect.height);
+        const a = Math.atan2(ty - 305, tx - 340);
+        player.coins -= 10; player.totalSpins++; player.arcadePlays = (player.arcadePlays || 0) + 1; updateHUD();
+        SFX.click();
+        bullets.push({ x: 340, y: 300, vx: Math.cos(a) * 9, vy: Math.sin(a) * 9 });
+      };
+      function loop() {
+        ctx.clearRect(0, 0, 680, 320);
+        if (Math.random() < 0.025 && fishes.length < 10) spawn();
+        fishes.forEach((f, fi) => {
+          f.x += f.vx;
+          if (f.x > 730) fishes.splice(fi, 1);
+          ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * 1.4, f.r * 0.85, 0, 0, Math.PI * 2);
+          ctx.fillStyle = f.boss ? '#e6b422' : '#0ea5e9'; ctx.fill();
+          ctx.strokeStyle = '#fff6cc'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Orbitron'; ctx.textAlign = 'center';
+          ctx.fillText(f.boss ? 'DRAGON 250' : '35', f.x, f.y + 4);
+        });
+        bullets.forEach((b, bi) => {
+          b.x += b.vx; b.y += b.vy;
+          if (b.x < 0 || b.x > 680 || b.y < 0) bullets.splice(bi, 1);
+          ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fillStyle = '#00f2ff'; ctx.fill();
+          fishes.forEach((f, fi) => {
+            if (Math.hypot(b.x - f.x, b.y - f.y) < f.r + 6) {
+              bullets.splice(bi, 1); f.hp--;
+              if (f.hp <= 0) { const v = f.val; fishes.splice(fi, 1); processWin(v, 10, 'AKKI FISHING KING'); }
+            }
+          });
+        });
+        ctx.fillStyle = '#e6b422'; ctx.beginPath(); ctx.arc(340, 314, 18, Math.PI, 0); ctx.fill();
+        raf = requestAnimationFrame(loop);
+      }
+      raf = requestAnimationFrame(loop);
+      activeCleanupFn = () => cancelAnimationFrame(raf);
+    }
+
+    // --- 8. AKKI CRASH JET ---
+    function renderCrashJet() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-5 max-w-xl mx-auto text-center">
+          <div class="font-royal font-black text-xl text-gold-metal mb-2">AKKI CRASH JET • LIVE RADAR</div>
+          <div class="h-44 rounded-xl bg-black/80 border border-cyan-500/40 flex flex-col items-center justify-center mb-4">
+            <div id="cr-mult" class="font-arcade text-5xl text-cyan-300">1.00x</div>
+            <div id="cr-status" class="text-xs font-hud text-amber-200/75 mt-1">PLACE BET &amp; LAUNCH</div>
+          </div>
+          <div class="flex justify-center gap-3">
+            <button id="cr-start" class="btn-gold px-6 py-2.5 rounded-xl font-arcade text-xs">LAUNCH (20 COINS)</button>
+            <button id="cr-cash" disabled class="btn-emerald px-6 py-2.5 rounded-xl font-arcade text-xs">CASH OUT</button>
+          </div>
+        </div>`;
+      let mult = 1, running = false, crashAt = 2, timer = null;
+      const mEl = document.getElementById('cr-mult'), sEl = document.getElementById('cr-status');
+      const bStart = document.getElementById('cr-start'), bCash = document.getElementById('cr-cash');
+      bStart.onclick = () => {
+        if (running || player.coins < 20) { if (player.coins < 20) openAddCoinModal(); return; }
+        player.coins -= 20; player.totalSpins++; player.arcadePlays = (player.arcadePlays || 0) + 1; updateHUD();
+        running = true; mult = 1; crashAt = Math.random() < BASE_WIN_CHANCE ? (2 + Math.random() * 8) : (1.1 + Math.random() * 0.9);
+        bStart.disabled = true; bCash.disabled = false; sEl.textContent = 'JET IN FLIGHT...';
+        timer = setInterval(() => {
+          mult += 0.06; mEl.textContent = mult.toFixed(2) + 'x';
+          if (mult >= crashAt) {
+            clearInterval(timer); running = false; bStart.disabled = false; bCash.disabled = true;
+            sEl.textContent = `CRASHED AT ${mult.toFixed(2)}x!`; SFX.reelStop();
+          }
+        }, 70);
+      };
+      bCash.onclick = () => {
+        if (!running) return;
+        clearInterval(timer); running = false; bStart.disabled = false; bCash.disabled = true;
+        sEl.textContent = `CASHED OUT AT ${mult.toFixed(2)}x!`;
+        processWin(20 * mult, 20, 'AKKI CRASH JET', 'Cash Out Secured!');
+      };
+      activeCleanupFn = () => clearInterval(timer);
+    }
+
+    // --- 9. AKKI MINES (5x5 GRID) ---
+    function renderMines() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4 max-w-md mx-auto text-center">
+          <div class="font-royal font-black text-xl text-gold-metal mb-2">AKKI MINES • 5×5 OBSIDIAN VAULT</div>
+          <div id="m-grid" class="grid grid-cols-5 gap-1.5 mb-3"></div>
+          <div class="flex justify-center gap-2">
+            <button id="m-start" class="btn-gold px-5 py-2 rounded-xl font-arcade text-xs">START (20 COINS)</button>
+            <button id="m-cash" disabled class="btn-emerald px-5 py-2 rounded-xl font-arcade text-xs">CASH OUT</button>
+          </div>
+        </div>`;
+      const g = document.getElementById('m-grid'), sBtn = document.getElementById('m-start'), cBtn = document.getElementById('m-cash');
+      let playing = false, mines = new Set(), rev = 0;
+      function build() {
+        g.innerHTML = '';
+        for (let i = 0; i < 25; i++) {
+          const btn = document.createElement('button');
+          btn.className = 'h-12 rounded-lg bg-black/75 border border-amber-500/40 flex items-center justify-center font-arcade text-sm';
+          btn.onclick = () => {
+            if (!playing || btn.dataset.open) return;
+            btn.dataset.open = '1';
+            if (mines.has(i)) {
+              btn.innerHTML = '💣'; btn.classList.add('bg-rose-900/70'); playing = false; sBtn.disabled = false; cBtn.disabled = true; SFX.reelStop();
+            } else {
+              rev++; btn.innerHTML = '💎'; btn.classList.add('bg-emerald-900/50', 'border-emerald-400'); SFX.coin(); cBtn.disabled = false;
+            }
+          };
+          g.appendChild(btn);
+        }
+      }
+      build();
+      sBtn.onclick = () => {
+        if (player.coins < 20) { openAddCoinModal(); return; }
+        player.coins -= 20; player.totalSpins++; player.arcadePlays = (player.arcadePlays || 0) + 1; updateHUD();
+        playing = true; rev = 0; mines = new Set(); while (mines.size < 4) mines.add(Math.floor(Math.random() * 25));
+        sBtn.disabled = true; cBtn.disabled = true; build(); SFX.click();
+      };
+      cBtn.onclick = () => {
+        if (!playing || rev === 0) return;
+        playing = false; sBtn.disabled = false; cBtn.disabled = true;
+        processWin(20 * (1 + rev * 0.4), 20, 'AKKI MINES', 'Cash Out Secured!');
+      };
+    }
+
+    // --- 10. AKKI PLINKO (60FPS PHYSICS CANVAS) ---
+    function renderPlinko() {
+      const mults = [25, 10, 4, 1.5, 0.5, 0.5, 1.5, 4, 10, 25];
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl lux-panel p-4 text-center">
+          <div class="font-royal font-black text-xl text-gold-metal mb-2">AKKI PLINKO • METALLIC DROP</div>
+          <div class="relative mx-auto w-full max-w-md h-80 rounded-xl bg-[#07060d] border border-amber-500/45 overflow-hidden">
+            <canvas id="plinko-c" width="420" height="320" class="w-full h-full block"></canvas>
+          </div>
+          <button id="plinko-drop" class="btn-gold px-8 py-2.5 rounded-xl font-arcade text-xs mt-3">DROP STEEL BALL (20 COINS)</button>
+        </div>`;
+      const c = document.getElementById('plinko-c'), ctx = c.getContext('2d');
+      const pegs = [];
+      for (let r = 0; r < 7; r++) {
+        const cols = r + 3;
+        for (let col = 0; col < cols; col++) pegs.push({ x: 210 + (col - (cols - 1) / 2) * 38, y: 42 + r * 34 });
+      }
+      let balls = [], raf;
+      document.getElementById('plinko-drop').onclick = () => {
+        if (!player || player.coins < 20) { openAddCoinModal(); return; }
+        player.coins -= 20; player.totalSpins++; player.arcadePlays = (player.arcadePlays || 0) + 1; updateHUD();
+        SFX.click();
+        balls.push({ x: 210 + (Math.random() - 0.5) * 14, y: 12, vx: (Math.random() - 0.5) * 1.4, vy: 0 });
+      };
+      function loop() {
+        ctx.clearRect(0, 0, 420, 320);
+        const pw = 420 / mults.length;
+        mults.forEach((m, i) => {
+          ctx.fillStyle = m >= 10 ? '#991b1b' : m >= 4 ? '#b45309' : '#1e293b';
+          ctx.fillRect(i * pw + 2, 286, pw - 4, 28);
+          ctx.strokeStyle = '#e6b422'; ctx.strokeRect(i * pw + 2, 286, pw - 4, 28);
+          ctx.fillStyle = '#fff6cc'; ctx.font = 'bold 10px Orbitron'; ctx.textAlign = 'center';
+          ctx.fillText(m + 'x', i * pw + pw / 2, 304);
+        });
+        pegs.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fillStyle = '#e6b422'; ctx.fill(); });
+        for (let i = balls.length - 1; i >= 0; i--) {
+          const b = balls[i];
+          b.vy += 0.24; b.x += b.vx; b.y += b.vy;
+          if (b.x < 12 || b.x > 408) b.vx *= -0.8;
+          pegs.forEach(p => {
+            const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy);
+            if (d < 10) {
+              const a = Math.atan2(dy, dx);
+              b.vx = Math.cos(a) * 2.6 + (Math.random() - 0.5) * 0.8;
+              b.vy = Math.abs(Math.sin(a)) * -1.4;
+              SFX.wheelTick();
+            }
+          });
+          ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#e2e8f0'; ctx.shadowBlur = 10; ctx.shadowColor = '#00f2ff'; ctx.fill(); ctx.shadowBlur = 0;
+          if (b.y >= 286) {
+            const idx = Math.max(0, Math.min(mults.length - 1, Math.floor(b.x / pw)));
+            const win = 20 * mults[idx]; balls.splice(i, 1); processWin(win, 20, 'AKKI PLINKO');
+          }
+        }
+        raf = requestAnimationFrame(loop);
+      }
+      raf = requestAnimationFrame(loop);
+      activeCleanupFn = () => cancelAnimationFrame(raf);
+    }
+
+    // --- 11. DRAGON TIGER LIVE ---
+    function renderDragonTiger() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl casino-felt p-5 max-w-xl mx-auto text-center">
+          <div class="font-royal font-black text-2xl text-gold-metal mb-4">DRAGON TIGER LIVE • VIP TABLE</div>
+          <div class="grid grid-cols-2 gap-4 mb-5">
+            <div class="p-4 rounded-xl bg-black/50 border border-rose-500/60"><div class="text-xs font-arcade text-rose-400 mb-2">DRAGON</div><div id="dt-d" class="font-royal font-black text-5xl text-white">?</div></div>
+            <div class="p-4 rounded-xl bg-black/50 border border-amber-400/60"><div class="text-xs font-arcade text-amber-300 mb-2">TIGER</div><div id="dt-t" class="font-royal font-black text-5xl text-white">?</div></div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="dealDT('dragon')" class="btn-crimson px-5 py-2.5 rounded-xl font-arcade text-xs">BET DRAGON (2x)</button>
+            <button onclick="dealDT('tie')" class="btn-emerald px-5 py-2.5 rounded-xl font-arcade text-xs">BET TIE (8x)</button>
+            <button onclick="dealDT('tiger')" class="btn-gold px-5 py-2.5 rounded-xl font-arcade text-xs">BET TIGER (2x)</button>
+          </div>
+        </div>`;
+    }
+    function dealDT(side) {
+      if (player.coins < 20) { openAddCoinModal(); return; }
+      player.coins -= 20; player.totalSpins++; updateHUD(); SFX.click();
+      const d = 1 + Math.floor(Math.random() * 13), t = 1 + Math.floor(Math.random() * 13);
+      const lbl = (v) => v === 1 ? 'A' : v === 11 ? 'J' : v === 12 ? 'Q' : v === 13 ? 'K' : v;
+      document.getElementById('dt-d').textContent = lbl(d);
+      document.getElementById('dt-t').textContent = lbl(t);
+      const win = (side === 'dragon' && d > t) ? 40 : (side === 'tiger' && t > d) ? 40 : (side === 'tie' && d === t) ? 160 : 0;
+      processWin(win, 20, 'DRAGON TIGER LIVE');
+    }
+
+    // --- 12. ROYAL ROULETTE ---
+    function renderRoulette() {
+      document.getElementById('game-stage').innerHTML = `
+        <div class="rounded-2xl casino-felt p-5 max-w-xl mx-auto text-center">
+          <div class="font-royal font-black text-2xl text-gold-metal mb-3">ROYAL EUROPEAN ROULETTE</div>
+          <div id="rl-ball" class="w-28 h-28 mx-auto rounded-full bg-black border-4 border-amber-400 flex items-center justify-center font-arcade text-3xl text-amber-300 mb-4 shadow-[0_0_24px_rgba(230,180,34,0.45)]">0</div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="spinRoulette('red')" class="btn-crimson px-5 py-2.5 rounded-xl font-arcade text-xs">RED (2x)</button>
+            <button onclick="spinRoulette('green')" class="btn-emerald px-5 py-2.5 rounded-xl font-arcade text-xs">ZERO 0 (35x)</button>
+            <button onclick="spinRoulette('black')" class="px-5 py-2.5 rounded-xl bg-black border-2 border-amber-400 text-white font-arcade text-xs">BLACK (2x)</button>
+          </div>
+        </div>`;
+    }
+    function spinRoulette(pick) {
+      if (player.coins < 20) { openAddCoinModal(); return; }
+      player.coins -= 20; player.totalSpins++; updateHUD(); SFX.wheelTick();
+      const num = Math.floor(Math.random() * 37);
+      const col = num === 0 ? 'green' : (num % 2 === 0 ? 'black' : 'red');
+      const el = document.getElementById('rl-ball');
+      el.textContent = num;
+      el.style.background = col === 'green' ? '#065f46' : col === 'red' ? '#991b1b' : '#09090b';
+      const win = pick === col ? (col === 'green' ? 700 : 40) : 0;
+      processWin(win, 20, 'ROYAL ROULETTE');
+    }
+
+    /* =========================================================================
+       10. CINEMATIC GOLDEN CHAMPION WIN CUTSCENE & AMBIENT VFX
+       ========================================================================= */
+    let winCanClose = false, winFxRaf = null;
+    function triggerCinematicWin(tier, amount) {
+      document.body.classList.remove('shake-active'); void document.body.offsetWidth; document.body.classList.add('shake-active');
+      document.getElementById('win-champion-art').innerHTML = ART.champion();
+      const title = document.getElementById('win-tier-title'), sub = document.getElementById('win-tier-sub');
+      if (tier === 'ultra') {
+        title.textContent = 'ULTRA MEGA WIN'; sub.textContent = 'LEGENDARY SOVEREIGN JACKPOT';
+        SFX.ultraBrassHit(); VOICE.ultra();
+      } else if (tier === 'mega') {
+        title.textContent = 'MEGA WIN'; sub.textContent = 'AKKI ROYAL POWER UNLEASHED';
+        SFX.megaWinSurge(); VOICE.mega();
+      } else {
+        title.textContent = 'BIG WIN'; sub.textContent = 'UNSTOPPABLE GOLDEN HIT';
+        SFX.bigWinBoom(); VOICE.big();
+      }
+      const overlay = document.getElementById('cinematic-win-overlay'), flash = document.getElementById('win-flash');
+      overlay.classList.remove('hidden'); overlay.classList.add('flex');
+      flash.classList.remove('impact-flash'); void flash.offsetWidth; flash.classList.add('impact-flash');
+      winCanClose = false; setTimeout(() => { winCanClose = true; }, 1100);
+
+      // Count-up animation
+      const amtEl = document.getElementById('win-tier-amount'), t0 = performance.now();
+      function countUp(t) {
+        const p = Math.min(1, (t - t0) / 1400);
+        amtEl.textContent = fmt(amount * p);
+        if (p < 1) requestAnimationFrame(countUp);
+      }
+      requestAnimationFrame(countUp);
+
+      // Gold coin fountain canvas
+      const c = document.getElementById('win-fx-canvas'), ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const coins = Array.from({ length: 55 }, () => ({
+        x: c.width / 2, y: c.height / 2, vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 12, r: 6 + Math.random() * 7
+      }));
+      function fxLoop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        coins.forEach(p => {
+          p.vy += 0.35; p.x += p.vx; p.y += p.vy;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffd700'; ctx.fill(); ctx.strokeStyle = '#fff6cc'; ctx.stroke();
+        });
+        winFxRaf = requestAnimationFrame(fxLoop);
+      }
+      cancelAnimationFrame(winFxRaf); winFxRaf = requestAnimationFrame(fxLoop);
+    }
+
+    function dismissCinematicWin() {
+      if (!winCanClose) return;
+      cancelAnimationFrame(winFxRaf);
+      const ov = document.getElementById('cinematic-win-overlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+
+    function initBgVfxCanvas() {
+      const c = document.getElementById('bg-vfx-canvas'); if (!c) return;
+      const ctx = c.getContext('2d');
+      const resize = () => { c.width = window.innerWidth; c.height = window.innerHeight; };
+      resize(); window.addEventListener('resize', resize);
+      const embers = Array.from({ length: 42 }, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        r: 1 + Math.random() * 2.4, vy: -0.35 - Math.random() * 0.7, vx: (Math.random() - 0.5) * 0.35, a: 0.25 + Math.random() * 0.6
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        embers.forEach(e => {
+          e.y += e.vy; e.x += e.vx;
+          if (e.y < -10) { e.y = c.height + 10; e.x = Math.random() * c.width; }
+          ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(230, 180, 34, ${e.a})`;
+          ctx.shadowBlur = 8; ctx.shadowColor = '#ffd700'; ctx.fill(); ctx.shadowBlur = 0;
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Live ticking 5-tier jackpots
+    setInterval(() => {
+      ['jp-grand', 'jp-mega', 'jp-major', 'jp-minor', 'jp-mini'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = parseInt(el.textContent.replace(/,/g, ''), 10) + Math.floor(Math.random() * (60 / (i + 1)));
+        el.textContent = fmt(val);
+      });
+    }, 1800);
+
+    // Expose global handlers
+    Object.assign(window, {
+      switchAuthTab, selectRegAvatar, handleRegister, handleLogin, handleQuickPlay, handleLogout, handleChangePassword, prefillLogin, togglePassVis,
+      goToLobby, openGame, filterLobby, changeBet, setMaxBet, toggleTurbo, toggleAutoSpin, handleSpinClick, toggleGarudaEx,
+      openProfileModal, copyUid, openAddCoinModal, grantCoins, redeemPromoCode,
+      openTasksModal, switchTasksTab, claimTaskReward, claimTierReward, openWhatsAppBirthday, copyBirthdayNumber,
+      openLeaderboardModal, switchLbTab, openPlayerInspector, closeModal, toggleSfx, toggleVoice,
+      setWTheme, spinRoyalWheel, dealDT, spinRoulette, triggerCinematicWin, dismissCinematicWin, SFX, showToast
+    });
+
+    window.onload = () => {
+      document.getElementById('lobby-garuda-art').innerHTML = ART.garuda();
+      renderMarquee();
+      renderRegAvatars();
+      renderLobby('all');
+      initBgVfxCanvas();
+      initOptionalFirebase();
+
+      // Auto-restore active session if available
+      const savedUid = SafeStore.get(STORE_KEYS.SESSION);
+      const all = loadAllAccounts();
+      if (savedUid && all[savedUid]) {
+        player = all[savedUid];
+        document.getElementById('modal-auth').classList.add('hidden');
+        updateHUD();
+      } else {
+        renderSavedAccountChips();
+        document.getElementById('modal-auth').classList.remove('hidden');
+      }
+    };
+  </script>
+</body>
+</html>
+```
